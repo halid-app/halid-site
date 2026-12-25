@@ -53,8 +53,7 @@ import release from '../data/release.json';
     <div class="sheet" aria-hidden="true"><div class="sheet-pan" id="sheet"></div></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="pitch">
-      <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-      <h1 id="h1">Convert film negatives, a whole roll at a time.</h1>
+      <h1 id="h1">Convert film negatives, <span class="u">a whole roll<svg class="mark" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path style="--len:340;--d:.6s" d="M4 14 C 60 6, 140 4, 210 9 S 280 16, 296 8"/></svg></span> <span class="nw">at a time.</span></h1>
       <p>Halid turns the negatives you scanned with your camera into photos. It corrects every frame for you. If one looks off, you fix it with a key, the way lab operators do on their scanners.</p>
       <div class="acts">
         <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
@@ -94,27 +93,17 @@ import release from '../data/release.json';
     </div>
   </section>
 
-  <section class="band why" aria-labelledby="h-why" style="padding-top:0">
-    <div class="wrap">
-      <h2 id="h-why">Why I made Halid</h2>
-      <div class="why-text">
-        <p>I'm a programmer by trade, and I was a frustrated photographer. I had paid a lot for Negative Lab Pro and Lightroom, and they still didn't get me good results. So I started making my own app, and every time something annoyed me, I fixed it.</p>
-        <p>I started hating sliders. You drag one to the exact value you want, let go of the mouse, and it jumps to another value. So Halid works from the keyboard: one key, one step.</p>
-        <p>Cropping took way too much time, so Halid finds each frame and crops it for you. My black points never looked right either: the photos came out grainy and didn't feel like film. And I've changed my scanning setup a few times over the years, so Halid keeps track of each one.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="band" id="lab" aria-labelledby="h-lab" style="padding-top:0">
     <div class="wrap lab">
       <div class="lab-pic">
-        <div class="lab-frame"><img id="labimg" loading="lazy" src="/img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" aria-hidden="true">OK</span></div>
+        <div class="lab-frame"><img id="labimg" loading="lazy" src="/img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" data-t="OK" aria-hidden="true"></span></div>
         <div class="readout" aria-live="polite"><span class="state" id="labstate">Frame 1 of 5</span><span class="steps" id="labsteps">D0</span></div>
         <div class="lab-strip" id="labstrip" role="group" aria-label="Frames in this demo"></div>
       </div>
       <div class="lab-text">
         <h2 id="h-lab">Correct with keys, not sliders</h2>
-        <p class="lede">Every frame opens already corrected. If one is off, press a key to move it one step: darker, lighter, more or less of a colour. <strong>Enter</strong> accepts it and goes to the next frame. Nothing to drag, and nothing jumps when you let go.</p>
+        <p class="lede">Every frame opens already corrected. If one is off, press a key to move it one step: darker, lighter, more or less of a colour. <strong>Enter</strong> accepts it and goes to the next frame. Nothing to drag, and no overshoot when you let go.</p>
         <p class="task" id="labtask">This frame is too magenta. Take magenta out until it matches, then accept it.</p>
         <div class="keys" id="keys">
           <div class="grp"><button class="cap-key" data-k="w" aria-label="Density plus (W)"><b>W</b><span>D+</span></button><button class="cap-key" data-k="s" aria-label="Density minus (S)"><b>S</b><span>D−</span></button><small>Density</small></div>
@@ -135,12 +124,12 @@ import release from '../data/release.json';
     </div>
     <div class="filmstrip" tabindex="0" aria-label="Six frames from one roll shot on the Danish coast">
       <ol>
-        <li><img src="/img/p_1122801.jpg" alt="A wheat field under a wide pale sky." loading="lazy"><span class="ed">1</span><span class="ed r">1A</span></li>
-        <li><img src="/img/p_1122803.jpg" alt="Long grass on a cliff above a calm grey sea." loading="lazy"><span class="ed">2</span><span class="ed r">2A</span></li>
-        <li><img src="/img/p_1122809.jpg" alt="Dunes and gorse along the coast, sea to the right." loading="lazy"><span class="ed">3</span><span class="ed r">3A</span></li>
-        <li><img src="/img/p_1122821.jpg" alt="A curving bay seen from a grassy headland." loading="lazy"><span class="ed">4</span><span class="ed r">4A</span></li>
-        <li><img src="/img/p_1122823.jpg" alt="Two wind-bent pine trees in golden grass." loading="lazy"><span class="ed">5</span><span class="ed r">5A</span></li>
-        <li><img src="/img/p_1122825.jpg" alt="A single leaning pine on a dune." loading="lazy"><span class="ed">6</span><span class="ed r">6A</span></li>
+        <li><img src="/img/p_1122801.jpg" alt="A wheat field under a wide pale sky." loading="lazy"><span class="ed" data-t="1" aria-hidden="true"></span><span class="ed r" data-t="1A" aria-hidden="true"></span></li>
+        <li><img src="/img/p_1122803.jpg" alt="Long grass on a cliff above a calm grey sea." loading="lazy"><span class="ed" data-t="2" aria-hidden="true"></span><span class="ed r" data-t="2A" aria-hidden="true"></span></li>
+        <li><img src="/img/p_1122809.jpg" alt="Dunes and gorse along the coast, sea to the right." loading="lazy"><span class="ed" data-t="3" aria-hidden="true"></span><span class="ed r" data-t="3A" aria-hidden="true"></span></li>
+        <li><img src="/img/p_1122821.jpg" alt="A curving bay seen from a grassy headland." loading="lazy"><span class="ed" data-t="4" aria-hidden="true"></span><span class="ed r" data-t="4A" aria-hidden="true"></span></li>
+        <li><img src="/img/p_1122823.jpg" alt="Two wind-bent pine trees in golden grass." loading="lazy"><span class="ed" data-t="5" aria-hidden="true"></span><span class="ed r" data-t="5A" aria-hidden="true"></span></li>
+        <li><img src="/img/p_1122825.jpg" alt="A single leaning pine on a dune." loading="lazy"><span class="ed" data-t="6" aria-hidden="true"></span><span class="ed r" data-t="6A" aria-hidden="true"></span></li>
       </ol>
     </div>
   </section>
@@ -150,7 +139,7 @@ import release from '../data/release.json';
       <div class="tree" aria-label="A scan folder on a network drive: the .halid folder sits beside the RAW files">
         <div>Photos/2026/2026-02-15/</div>
         <div class="i1">negatives/</div>
-        <div class="i2 hl"><span class="loopwrap">.halid/<svg class="mark" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path style="--len:700" d="M40 34 C 90 6, 230 6, 272 30 C 300 50, 290 82, 250 92 C 190 104, 70 100, 30 80 C 4 64, 14 30, 70 18 C 90 14, 110 12, 130 12"/></svg></span><span class="note">your edits</span></div>
+        <div class="i2 hl"><span class="loopwrap">.halid/<svg class="mark" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path style="--len:700" d="M40 34 C 90 6, 230 6, 272 30 C 300 50, 290 82, 250 92 C 190 104, 70 100, 30 80 C 4 64, 14 30, 70 18 C 90 14, 110 12, 130 12"/></svg></span><span class="note" data-t="your edits" aria-hidden="true"></span></div>
         <div class="i2">_1123106.RW2</div>
         <div class="i2">_1123108.RW2</div>
         <div class="i2">_1123122.RW2</div>
@@ -178,6 +167,24 @@ import release from '../data/release.json';
     </div>
   </section>
 
+  <section class="band why" aria-labelledby="h-why" style="padding-top:0">
+    <div class="wrap why-grid">
+      <div>
+      <h2 id="h-why">Why I made Halid</h2>
+      <div class="why-text">
+        <p>I'm a programmer by trade, and I was a frustrated photographer. I had paid a lot for Negative Lab Pro and Lightroom, and they still didn't get me good results. So I started making my own app.</p>
+        <p>I started hating sliders. You drag one to exactly the value you want, let go of the mouse, and it jumps somewhere else. So Halid works from the keyboard: one key, one step, like the keyboard on a lab scanner.</p>
+        <p>Cropping took way too much time, so Halid finds each frame and crops it for you. My black points never looked right either: the photos came out grainy and didn't feel like film, so Halid sets them from the whole roll. And I've changed my scanning setup a few times over the years, so Halid keeps track of each one.</p>
+        <p>Every roll I scan still teaches me something. A night roll came out blue under warm street lights, the edge of my film holder crept into the crops, and every key press waited on my NAS. Each of those became <a class="out" href="https://github.com/halid-app/halid/issues?q=is%3Aissue%20state%3Aclosed">an issue on GitHub<span class="vh"> (opens GitHub)</span></a>, and then a fix.</p>
+      </div>
+      </div>
+      <figure class="why-photo">
+        <img loading="lazy" src="/img/p_1123039.jpg" alt="Tokyo Tower lit orange at night, above a street with red tail lights." width="800" height="1200">
+        <figcaption><span>_1123039-positive.tif</span> · a night roll</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="band close" id="download" aria-labelledby="h-close" style="padding-top:0">
     <div class="wrap">
       <div class="close-grid">
@@ -202,7 +209,7 @@ import release from '../data/release.json';
   <div class="wrap">
     <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
     <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a class="out" href="https://github.com/halid-app/halid">GitHub<span class="vh"> (opens GitHub)</span></a></nav>
-    <div class="edgeprint" aria-hidden="true">HALID 400 &nbsp; 1 &nbsp; 1A &nbsp; 2 &nbsp; 2A &nbsp; 3 &nbsp; 3A &nbsp; 4 &nbsp; 4A &nbsp; 5 &nbsp; 5A &nbsp; 6 &nbsp; 6A &nbsp; 7 &nbsp; 7A &nbsp; 8 &nbsp; 8A &nbsp; 9 &nbsp; 9A &nbsp; 10 &nbsp; 10A &nbsp; 11 &nbsp; 11A &nbsp; 12 &nbsp; 12A</div>
+    <div class="edgeprint" data-t="HALID   400   1   1A   2   2A   3   3A   4   4A   5   5A   6   6A   7   7A   8   8A   9   9A   10   10A   11   11A   12   12A" aria-hidden="true"></div>
   </div>
 </footer>
 
@@ -231,9 +238,9 @@ import release from '../data/release.json';
     const c = document.createElement('div');
     c.className = 'cell';
     c.style.setProperty('--i', row + col);
-    c.innerHTML = `<div class="frame"><img class="neg" src="/img/hn_${id}.jpg" alt="" decoding="async"><img class="pos" src="/img/hp_${id}.jpg" alt="" decoding="async"></div><span class="ed">${n}&nbsp;&nbsp;&nbsp;${n}A</span>`;
+    c.innerHTML = `<div class="frame"><img class="neg" src="/img/hn_${id}.jpg" alt="" decoding="async"><img class="pos" src="/img/hp_${id}.jpg" alt="" decoding="async"></div><span class="ed" data-t="${n}   ${n}A" aria-hidden="true"></span>`;
     if (i === 10) {
-      c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:3.2s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%">D+1</span>`;
+      c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:3.2s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%;--after:4.3s;--write:.6s" data-t="D+1" aria-hidden="true"></span>`;
     }
     sheet.appendChild(c);
     n++;
@@ -390,7 +397,7 @@ import release from '../data/release.json';
     let mark = '';
     if (kind === 'loop') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:900" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg>`;
     if (kind === 'corners') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:500" d="M30 70 L30 28 L78 28 M222 172 L270 172 L270 128"/></svg>`;
-    if (kind === 'note') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:300" d="M60 186 C 120 178, 200 180, 250 186"/></svg><span class="note" style="right:2%;top:-24%">D+1 C−1</span>`;
+    if (kind === 'note') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:300" d="M60 186 C 120 178, 200 180, 250 186"/></svg><span class="note" style="right:2%;top:-24%;--write:1s" data-t="D+1 C−1" aria-hidden="true"></span>`;
     b.innerHTML = `<div class="frame" style="position:absolute;inset:0"><img src="/img/p_${id}.jpg" alt="" loading="lazy"><img class="n" src="/img/n_${id}.jpg" alt="" loading="lazy"></div>${mark}`;
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.classList.toggle('flip'))));
