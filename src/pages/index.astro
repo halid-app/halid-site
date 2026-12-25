@@ -3,16 +3,18 @@ import '../styles/tokens.css';
 import '../styles/home.css';
 import TabBar from '../components/TabBar.astro';
 import SiteKeys from '../components/SiteKeys.astro';
+import release from '../data/release.json';
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Halid: your whole roll, converted the lab way</title>
-<meta name="description" content="Halid turns camera scans of colour and black-and-white negatives into photos, a whole roll at a time, with a lab scanner's keyboard workflow. Free and open source for macOS, Windows and Linux.">
+<title>Halid: free film negative conversion for camera scans</title>
+<meta name="description" content="Convert film negatives you scanned with a digital camera into photos, a whole roll at a time. Halid corrects every frame, and you fix the rest from the keyboard, like a lab scanner. Free and open source for macOS, Windows and Linux.">
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Halid', description: 'Converts camera scans of colour and black-and-white film negatives into photos, a whole roll at a time.', applicationCategory: 'MultimediaApplication', applicationSubCategory: 'Film negative conversion', operatingSystem: 'macOS 13 or later, Windows 10 and 11, Linux', softwareVersion: release.version, license: 'https://opensource.org/license/mit', url: new URL('/', Astro.site).href, downloadUrl: new URL('/download/', Astro.site).href, image: new URL('/og.png', Astro.site).href, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } })} />
 <link rel="icon" href="/favicon.svg">
-<meta property="og:image" content={new URL('/og.png', Astro.site).href}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Halid: your whole roll, converted the lab way. Free and open source for macOS, Windows and Linux."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href={new URL('/', Astro.site).href}>
+<meta property="og:image" content={new URL('/og.png', Astro.site).href}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Halid: free film negative conversion for camera scans, for macOS, Windows and Linux."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href={new URL('/', Astro.site).href}>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +54,8 @@ import SiteKeys from '../components/SiteKeys.astro';
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="pitch">
       <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-      <h1 id="h1">Your whole roll, converted the lab way.</h1>
-      <p>A lab scanner's workflow for your camera scans. Every frame comes in corrected; a key moves it one step; Enter takes you to the next.</p>
+      <h1 id="h1">Convert film negatives, a whole roll at a time.</h1>
+      <p>Halid turns the negatives you scanned with your camera into photos. It corrects every frame for you. If one looks off, you fix it with a key, the way lab operators do on their scanners.</p>
       <div class="acts">
         <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
         <a class="link-quiet" href="#lab">See how it works</a>
@@ -66,12 +68,12 @@ import SiteKeys from '../components/SiteKeys.astro';
   <section class="band" aria-labelledby="h-compare">
     <div class="wrap">
       <div class="compare-head">
-        <h2 id="h-compare">Negative in. Photo out.</h2>
+        <h2 id="h-compare">Before and after</h2>
         <p class="lede">One frame from a roll shot in Rotterdam. On the left, the camera scan of the negative. On the right, the photo Halid made of it. <strong>Drag to compare.</strong></p>
       </div>
       <div class="compare" id="compare">
         <img loading="lazy" src="/img/p_1123122.jpg" alt="A yellow harbour boat with red fittings in front of Rotterdam's towers, in clear colour." width="1600" height="1067">
-        <img class="neg" src="/img/n_1123122.jpg" alt="" width="1600" height="1067">
+        <img class="neg" src="/img/n_1123122.jpg" alt="The same frame as an orange negative, as the camera scanned it." width="1600" height="1067">
         <span class="tag l">Negative</span><span class="tag r">Halid</span>
         <div class="handle" aria-hidden="true"><span><svg><use href="#i-lr"/></svg></span></div>
         <input type="range" min="0" max="100" value="50" aria-label="Show more of the negative or the photo">
@@ -87,8 +89,19 @@ import SiteKeys from '../components/SiteKeys.astro';
         <li><strong>A camera that shoots RAW, and a macro lens.</strong> Canon, Nikon, Sony, Fujifilm, Olympus, Panasonic, Pentax and DNG cameras. <a href="/guides/cameras/">Is mine supported?</a></li>
         <li><strong>Colour or black-and-white negatives.</strong> Slide film isn't supported yet. Halid reads RAW files only, not a flatbed scanner's TIFFs or JPEGs.</li>
         <li><strong>An even light under the film.</strong> One extra shot of the light alone, the flat-field, evens out the corners. <a href="/guides/flat-field/">How to shoot it</a></li>
-        <li><strong>Nothing else.</strong> Halid is its own app, for macOS, Windows and Linux. No Lightroom, no plug-in, no account.</li>
+        <li><strong>That's it.</strong> Halid is a standalone app for macOS, Windows and Linux, so you don't need Lightroom or a plug-in.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="band why" aria-labelledby="h-why" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="h-why">Why I made Halid</h2>
+      <div class="why-text">
+        <p>I got frustrated with Negative Lab Pro and Lightroom. I had paid a lot for the two of them, and they still didn't get me good results. So I started making my own app, and every time something annoyed me, I fixed it.</p>
+        <p>I started hating sliders. You drag one to the exact value you want, let go of the mouse, and it jumps to another value. So Halid works from the keyboard: one key, one step.</p>
+        <p>Cropping took way too much time, so Halid finds each frame and crops it for you. My black points never looked right either: the photos came out grainy and didn't feel like film. And I've changed my scanning setup a few times over the years, so Halid keeps track of each one.</p>
+      </div>
     </div>
   </section>
 
@@ -100,8 +113,8 @@ import SiteKeys from '../components/SiteKeys.astro';
         <div class="lab-strip" id="labstrip" role="group" aria-label="Frames in this demo"></div>
       </div>
       <div class="lab-text">
-        <h2 id="h-lab">Correct it like a lab operator.</h2>
-        <p class="lede">Halid opens every frame already corrected. When one is off, a key moves it one fixed step, the way a lab scanner's keyboard does. <strong>Enter</strong> accepts it and takes you to the next.</p>
+        <h2 id="h-lab">Correct with keys, not sliders</h2>
+        <p class="lede">Every frame opens already corrected. If one is off, press a key to move it one step: darker, lighter, more or less of a colour. <strong>Enter</strong> accepts it and goes to the next frame. Nothing to drag, and nothing jumps when you let go.</p>
         <p class="task" id="labtask">This frame is too magenta. Take magenta out until it matches, then accept it.</p>
         <div class="keys" id="keys">
           <div class="grp"><button class="cap-key" data-k="w" aria-label="Density plus (W)"><b>W</b><span>D+</span></button><button class="cap-key" data-k="s" aria-label="Density minus (S)"><b>S</b><span>D−</span></button><small>Density</small></div>
@@ -117,8 +130,8 @@ import SiteKeys from '../components/SiteKeys.astro';
 
   <section class="band" aria-labelledby="h-roll" style="padding-left:0;padding-right:0;padding-top:0">
     <div class="wrap" style="padding:0 var(--gutter)">
-      <h2 id="h-roll">A roll that looks like one roll.</h2>
-      <p class="lede">Halid samples the film base from the rebate between frames and sets levels for the roll as a whole. Frames shot in the same light come out matching, and you correct the few that need it.</p>
+      <h2 id="h-roll">Frames from the same roll match</h2>
+      <p class="lede">Halid reads the film base from the edge of the film and sets the black and white points from the whole roll, so frames shot in the same light come out the same. It finds and crops every frame too. You only fix the few that need it.</p>
     </div>
     <div class="filmstrip" tabindex="0" aria-label="Six frames from one roll shot on the Danish coast">
       <ol>
@@ -145,8 +158,8 @@ import SiteKeys from '../components/SiteKeys.astro';
         <div class="i1">_1123122-positive.tif</div>
       </div>
       <div>
-        <h2 id="h-files">Your work lives with your scans.</h2>
-        <p class="lede">Corrections, crops and picks are saved in a <strong>.halid</strong> folder beside the RAW files, not in a catalogue on one computer. Keep your scans on a NAS or an external drive, and carry on from any Mac, Windows or Linux computer.</p>
+        <h2 id="h-files">Your edits are saved next to your RAW files</h2>
+        <p class="lede">Corrections, crops and picks are saved in a <strong>.halid</strong> folder beside the RAW files, not in a catalogue on one computer. Keep your scans on a NAS or an external drive, and carry on from any Mac, Windows or Linux computer. Halid also remembers each scanning setup, with its flat-field, so the next roll starts from it.</p>
         <ul class="limits">
           <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span>Open a roll on one computer at a time.</span></li>
           <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span>Each computer keeps its own list of rolls. Import the folder once and your work is there.</span></li>
@@ -158,7 +171,7 @@ import SiteKeys from '../components/SiteKeys.astro';
   <section class="band" aria-labelledby="h-picks" style="padding-top:0">
     <div class="wrap">
       <div class="compare-head" style="margin-bottom:0">
-        <h2 id="h-picks">Picks from two rolls, finished in Halid.</h2>
+        <h2 id="h-picks">More photos converted with Halid</h2>
         <p class="lede">Frames from rolls shot in Denmark, Japan and the Netherlands. <strong>Hover or tap one</strong> to see the negative it came from.</p>
       </div>
       <div class="picks" id="picks"></div>
@@ -169,8 +182,8 @@ import SiteKeys from '../components/SiteKeys.astro';
     <div class="wrap">
       <div class="close-grid">
         <div>
-          <h2 id="h-close">Free and open source, with no account.</h2>
-          <p class="lede">No subscription, no catalogue to be locked into. Halid sends nothing home unless you say yes to update checks.</p>
+          <h2 id="h-close">Free and open source</h2>
+          <p class="lede">You don't pay for it and you don't need an account. Your edits stay in plain files you can take anywhere. Halid doesn't send anything unless you turn on update checks.</p>
           <div class="acts">
             <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
           </div>

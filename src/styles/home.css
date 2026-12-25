@@ -265,3 +265,7 @@ dialog .row { display: flex; justify-content: space-between; align-items: center
   .link-quiet { min-height: 48px; display: inline-flex; align-items: center; }
 }
 #lab:focus { outline: none; }
+
+.why-text { margin-top: 28px; max-width: 40em; display: grid; gap: 18px; }
+.why-text p { margin: 0; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.6; color: var(--paper-2); }
+.why-text p:first-child { color: var(--paper); }

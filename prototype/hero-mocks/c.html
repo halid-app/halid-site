@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero C: margin notes</title><link rel="stylesheet" href="shared.css">
+<style>
+.hero { display: grid; grid-template-columns: minmax(0, 46%) 1fr; }
+.copy { align-self: center; padding: 0 48px 0 var(--gutter); position: relative; z-index: 2; }
+h1 { margin: 0 0 22px; font-weight: 850; font-size: clamp(40px, 4.2vw, 62px); line-height: 1.02; letter-spacing: -.03em; }
+p.lede { margin: 0 0 30px; font-size: 19px; color: var(--paper-2); max-width: 28em; }
+.acts { display: flex; gap: 26px; align-items: center; margin-bottom: 26px; position: relative; }
+.acts .link-quiet { text-decoration: none; position: relative; } .acts .link-quiet svg { left: -4%; bottom: -14px; width: 108%; height: 16px; }
+.pane { position: relative; overflow: hidden; margin: 40px var(--gutter) 40px 0; border-radius: 4px; }
+.pane .sheet { inset: -10% -18%; grid-template-columns: repeat(4, 1fr); }
+.crop { position: absolute; width: 40px; height: 40px; border: 5px solid var(--wax); z-index: 3; }
+.crop.tl { left: 14px; top: 14px; border-right: 0; border-bottom: 0; } .crop.br { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+.n1 { left: 12%; top: 18%; transform: rotate(-7deg); } .n2 { left: 52%; top: 50%; transform: rotate(5deg); } .n3 { left: 22%; top: 76%; transform: rotate(-4deg); }
+.scrawl { z-index: 3; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.tick { left: calc(22% + 68px); top: calc(76% - 10px); width: 40px; height: 34px; z-index: 3; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; grid-template-rows: 44% 1fr; } .pane { grid-row: 1; margin: 16px 16px 0; } .copy { grid-row: 2; padding: 20px; align-self: start; } .down { display: none; } }
+</style></head><body>
+<span class="label">C · Margin notes</span>
+<header class="top"><div class="brand"><img src="../../src/assets/logo.svg" alt="">Halid</div><nav><span>Guides</span><span>GitHub ↗</span><a class="btn btn-wax btn-sm" href="#">Download</a></nav></header>
+<section class="hero">
+  <div class="copy">
+    <h1>Your whole roll, converted the lab way.</h1>
+    <p class="lede">A lab scanner's workflow for your camera scans. Every frame comes in corrected; a key moves it one step; Enter takes you to the next.</p>
+    <div class="acts"><a class="btn btn-wax" href="#">Download for Linux</a><a class="link-quiet" href="#">See how it works<svg class="hand" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M4 10 C 50 4, 120 3, 160 7 S 192 12, 196 6" style="stroke-width:4"/></svg></a>
+      </div>
+    <p class="meta">Free and open source · macOS 13+, Windows 10/11, Linux</p>
+  </div>
+  <div class="pane">
+    <div class="sheet"><figure><img src="../../public/img/hp_1122801.jpg" alt=""><figcaption>1</figcaption></figure><figure><img src="../../public/img/hn_1122803.jpg" alt=""><figcaption>1A</figcaption></figure><figure><img src="../../public/img/hp_1122809.jpg" alt=""><figcaption>2</figcaption></figure><figure><img src="../../public/img/hp_1122821.jpg" alt=""><figcaption>2A</figcaption></figure><figure><img src="../../public/img/hn_1122823.jpg" alt=""><figcaption>3</figcaption></figure><figure><img src="../../public/img/hp_1122825.jpg" alt=""><figcaption>3A</figcaption></figure><figure><img src="../../public/img/hn_1122852.jpg" alt=""><figcaption>4</figcaption></figure><figure><img src="../../public/img/hp_1122882.jpg" alt=""><figcaption>4A</figcaption></figure><figure><img src="../../public/img/hp_1122884.jpg" alt=""><figcaption>5</figcaption></figure><figure><img src="../../public/img/hn_1122888.jpg" alt=""><figcaption>5A</figcaption></figure><figure id="pick"><img src="../../public/img/hp_1122898.jpg" alt=""><figcaption>6</figcaption></figure><figure><img src="../../public/img/hp_1123106.jpg" alt=""><figcaption>6A</figcaption></figure><figure><img src="../../public/img/hp_1123108.jpg" alt=""><figcaption>7</figcaption></figure><figure><img src="../../public/img/hn_1123116.jpg" alt=""><figcaption>7A</figcaption></figure><figure><img src="../../public/img/hp_1123122.jpg" alt=""><figcaption>8</figcaption></figure><figure><img src="../../public/img/hp_1123124.jpg" alt=""><figcaption>8A</figcaption></figure><figure><img src="../../public/img/hp_1122801.jpg" alt=""><figcaption>9</figcaption></figure><figure><img src="../../public/img/hn_1122803.jpg" alt=""><figcaption>9A</figcaption></figure><figure><img src="../../public/img/hp_1122809.jpg" alt=""><figcaption>10</figcaption></figure><figure><img src="../../public/img/hp_1122821.jpg" alt=""><figcaption>10A</figcaption></figure><figure><img src="../../public/img/hn_1122823.jpg" alt=""><figcaption>11</figcaption></figure><figure><img src="../../public/img/hp_1122825.jpg" alt=""><figcaption>11A</figcaption></figure><figure><img src="../../public/img/hp_1122852.jpg" alt=""><figcaption>12</figcaption></figure><figure><img src="../../public/img/hp_1122882.jpg" alt=""><figcaption>12A</figcaption></figure><figure><img src="../../public/img/hn_1122884.jpg" alt=""><figcaption>13</figcaption></figure><figure><img src="../../public/img/hp_1122888.jpg" alt=""><figcaption>13A</figcaption></figure><figure><img src="../../public/img/hp_1122898.jpg" alt=""><figcaption>14</figcaption></figure><figure><img src="../../public/img/hn_1123106.jpg" alt=""><figcaption>14A</figcaption></figure><figure><img src="../../public/img/hp_1123108.jpg" alt=""><figcaption>15</figcaption></figure><figure><img src="../../public/img/hp_1123116.jpg" alt=""><figcaption>15A</figcaption></figure></div>
+    <span class="crop tl"></span><span class="crop br"></span>
+    <span class="scrawl n1">+1 D</span><span class="scrawl n2">warmer</span><span class="scrawl n3">ok</span>
+    <svg class="hand tick" viewBox="0 0 40 34"><path d="M4 18 L15 29 L36 4"/></svg>
+  </div>
+</section>
+</body></html>
