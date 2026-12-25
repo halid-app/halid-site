@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to shoot a flat-field · Halid</title>
+<meta name="description" content="A flat-field is one frame of nothing but your light, through your lens. Halid divides every frame by it, which takes out the falloff the lens and the light">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top scrolled">
+  <a class="brand" href="index.html"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="btn btn-wax" href="download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<nav class="side" aria-label="Guides">
+<details open><summary>All guides</summary>
+<h2>Get started</h2><ul><li><a href="guide-first-roll.html">Your first roll</a></li><li><a href="guide-flat-field.html" aria-current="page">How to shoot a flat-field</a></li><li><a href="guide-cameras.html">Supported cameras</a></li></ul>
+<h2>Correct a roll</h2><ul><li><a href="guide-lab-mode.html">Lab mode</a></li><li><a href="guide-edit.html">Edit's sidebar</a></li><li><a href="guide-several-frames.html">Several frames at once</a></li><li><a href="guide-keys.html">Keys</a></li></ul>
+<h2>Finish and keep</h2><ul><li><a href="guide-export.html">Export</a></li><li><a href="guide-library.html">The library</a></li><li><a href="guide-files.html">Where your files are</a></li></ul>
+</details></nav><script>if (matchMedia('(max-width: 760px)').matches) document.querySelector('.side details').open = false;</script>
+<article>
+  <h1>How to shoot a flat-field</h1>
+  <aside class="newto"><strong>New to Halid?</strong> It turns camera scans of film negatives into photos, a whole roll at a time. Start with <a href="guide-first-roll.html">Your first roll</a>, or <a href="download.html">download it</a>.</aside>
+  <div class="prose"><p>A flat-field is one frame of nothing but your light, through your lens. Halid divides every frame by it, which takes out the falloff the lens and the light add towards the corners, so the edges match the middle. It's optional, but strongly recommended. Shoot one for each scanning setup, and use it on every roll. This guide is also in the app: <em>Help → Flat-field guide</em>, or click the <em>No flat-field</em> badge.</p>
+<h2 id="set-up-as-for-the-roll">Set up as for the roll</h2>
+<ul><li>Use the <strong>same lens, aperture, focus distance and magnification</strong> as the roll. Don't refocus or zoom between the flat and the roll.</li><li>Leave the holder <strong>empty</strong>, just the light, or put <strong>clear, unexposed leader</strong> in it. Clear leader also gives the film base.</li><li>Shoot RAW with the same camera and settings. A slightly blurred flat is fine: Halid blurs it anyway, so dust and texture on the light don't print.</li></ul>
+<h2 id="expose-to-just-below-clipping">Expose to just below clipping</h2>
+<ul><li>Expose so the <strong>brightest channel sits just below clipping</strong>. Halid checks it when you add the flat, and warns when it's clipped, underexposed (the brightest channel under about a quarter of full scale), or doesn't match the roll's camera, size or orientation.</li><li><strong>Scan the roll in manual exposure,</strong> every frame at the same settings. Left to choose (aperture priority, program), the camera exposes each frame differently. Halid follows each frame's exposure, from its EXIF, but only to about a tenth of a stop, and a flat-field fits only the aperture it was shot at. Halid tells you when you import a roll scanned that way.</li><li><strong>Set it so the rebate sits just below clipping too:</strong> the brightest channel of the film's unexposed rebate. An underexposed scan loses the dense highlights.</li></ul>
+<h2 id="when-to-take-a-new-one">When to take a new one</h2>
+<ul><li>Whenever you change the lens, the aperture, the magnification or the light source.</li><li>A scan keeps the flat it was made with, so a new flat changes nothing already imported. <em>Change setup…</em> (<kbd>U</kbd> on the roll page) moves a scan to another setup and renders it again.</li><li><strong>Corrected a setup?</strong> Replace its flat, or change its distortion or side, in <em>Manage setups…</em>, or pick the other film side when you import with it. Each scan made with it asks the next time you open it: <kbd>Enter</kbd> uses the setup as it is now, <kbd>K</kbd> keeps the scan as it was. On the roll page, <em>Change setup…</em> on a scan and its own setup picked again does it at once. A flat you bring in at import isn't a correction, so older rolls aren't asked about it.</li></ul>
+<p>Add the flat when you import a roll, at its scan setup, or later from the roll page. Without one, Halid still converts the roll, and leaves the frames' edges out of its levels.</p></div>
+  <nav class="pn" aria-label="Previous and next guide">
+    <a class="pn-prev" href="guide-first-roll.html"><span><svg aria-hidden="true"><use href="#i-left"/></svg>Previous</span>Your first roll</a>
+    <a class="pn-next" href="guide-cameras.html"><span>Next<svg aria-hidden="true"><use href="#i-right"/></svg></span>Supported cameras</a>
+  </nav>
+</article>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul><li><a href="#set-up-as-for-the-roll">Set up as for the roll</a></li><li><a href="#expose-to-just-below-clipping">Expose to just below clipping</a></li><li><a href="#when-to-take-a-new-one">When to take a new one</a></li></ul></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="download.html">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="guides.html" aria-current="page"><svg aria-hidden="true"><use href="#i-book"/></svg>Guides</a>
+  <a href="download.html" class="get"><svg aria-hidden="true"><use href="#i-down"/></svg>Get it</a>
+  <a href="guides.html#search"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+  <a href="https://github.com/halid-app/halid"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+</body>
+</html>

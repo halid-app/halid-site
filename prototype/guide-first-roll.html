@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your first roll · Halid</title>
+<meta name="description" content="A scan is one folder of RAW files, one frame per file: you photographed each frame of the negative with a digital camera. Halid reads CR2, CR3, NEF, ARW, R">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top scrolled">
+  <a class="brand" href="index.html"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="btn btn-wax" href="download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<nav class="side" aria-label="Guides">
+<details open><summary>All guides</summary>
+<h2>Get started</h2><ul><li><a href="guide-first-roll.html" aria-current="page">Your first roll</a></li><li><a href="guide-flat-field.html">How to shoot a flat-field</a></li><li><a href="guide-cameras.html">Supported cameras</a></li></ul>
+<h2>Correct a roll</h2><ul><li><a href="guide-lab-mode.html">Lab mode</a></li><li><a href="guide-edit.html">Edit's sidebar</a></li><li><a href="guide-several-frames.html">Several frames at once</a></li><li><a href="guide-keys.html">Keys</a></li></ul>
+<h2>Finish and keep</h2><ul><li><a href="guide-export.html">Export</a></li><li><a href="guide-library.html">The library</a></li><li><a href="guide-files.html">Where your files are</a></li></ul>
+</details></nav><script>if (matchMedia('(max-width: 760px)').matches) document.querySelector('.side details').open = false;</script>
+<article>
+  <h1>Your first roll</h1>
+  
+  <div class="prose"><h2 id="what-halid-expects">What Halid expects</h2>
+<p>A <strong>scan</strong> is one folder of RAW files, <strong>one frame per file</strong>: you photographed each frame of the negative with a digital camera. Halid reads CR2, CR3, NEF, ARW, RAF (Bayer and X-Trans), ORF, RW2, PEF and DNG; <a href="guide-cameras.html">supported cameras</a> has the details and the known gaps.</p>
+<p>Halid never moves, renames or changes your RAW files. It keeps its settings for a scan in a hidden <code>.halid</code> folder beside them (<a href="guide-files.html">where your files are</a>).</p>
+<h2 id="import">Import</h2>
+<p>Press <kbd>Ctrl+I</kbd>, or drop the folder on the window. The import has four steps; <kbd>Enter</kbd> goes on to the next, from a text field too, and <kbd>Backspace</kbd> back. The bar at the bottom shows each step's keys. Left half-way, the import waits as it was: <kbd>Ctrl+I</kbd> takes you back to it.</p>
+<ol><li><strong>Folder.</strong> Halid shows what the folder holds before it imports anything: each file's thumbnail, the negative as your camera saw it, how many RAW files, the camera, when they were captured, and whether one of them looks like a flat-field. It reads each file first: on a large roll or a slow drive, the folder's path says how far it has got. Not the roll you meant? <kbd>←</kbd> and <kbd>→</kbd> step to the folders beside it, their frames showing as you go, and <kbd>F</kbd> chooses another folder: the picker opens beside the one you chose. If the camera scanned the frames at different exposures, as it does when it chooses them, the step says so: Halid follows each frame's exposure, but only to about a tenth of a stop. You can import it anyway; for the next roll, scan in manual exposure (<a href="guide-flat-field.html#expose-to-just-below-clipping">how</a>). A folder Halid has worked on before already has its settings in <code>.halid</code>. The step says whose, and <kbd>Enter</kbd> asks what to do with them before anything changes, naming the roll and when its settings were last saved: <strong>Keep its settings</strong> brings its roll back as it was, and skips the other steps; <strong>Start over</strong> (<kbd>S</kbd>) goes on through them, and moves the settings aside to <code>.halid.previous</code>, deleting nothing, when the import starts; the roll page can bring them back. <kbd>Esc</kbd> leaves everything as it was. A folder that's already in your library isn't imported again: the question offers its roll page, or a new variant from auto (<kbd>N</kbd>) to start its frames over.</li><li><strong>Roll.</strong> A <strong>new roll</strong>, or <strong>a new scan of a roll</strong> you already have: a re-scan with a better setup keeps the old scan and its edits beside it.</li><li><strong>About this roll.</strong> The <strong>film stock</strong>, from the catalog or typed as a custom one; it sets the film type, C-41 or B&amp;W. The <strong>format</strong>, which sets how the frames are cut into strips and the crop's shape: it starts as your last roll's, and says so until you choose one. The <strong>shot dates</strong>, <strong>film camera</strong> and <strong>film lens</strong> are optional: the camera and lens fields offer the ones on your other rolls. The <strong>scan date</strong> comes from the files. Type dates as <code>22 Sep 2026</code>: one Halid can't read says so, and the import waits until it can. If you keep <a href="guide-several-frames.html#recipes">recipes</a>, choose one here: the one you last used with this stock is chosen for you.</li><li><strong>Scan setup.</strong> The setup is your rig: the light, the lens, which side of the film faces the camera, and its <strong>flat-field</strong>. Say which side faced the camera: the shiny base side, or the matte emulsion side, whose frames Halid flips back. A frame of the roll shows as it will come out from each, so pick the one that reads the right way round; <kbd>S</kbd> picks the other. Halid remembers it for the setup. The flat-field is a shot of just the light through the lens: Halid divides every frame by it, which evens out the corners. Choose the flat Halid found in the folder, another file, or none. Its picture shows beside them, so you can see it's bare light and not a frame of the roll. If the flat looks wrong (clipped, or from another camera), the step says what the import would do with it, beside <em>Choose another file…</em> and <em>Import without one</em>. Without one the import still goes ahead, and the roll shows a <em>No flat-field</em> badge; <a href="guide-flat-field.html">how to shoot a flat-field</a> says why it helps. The last setup you used is chosen to start with, and <em>Manage setups…</em> keeps your setups, their flat-fields, lens distortion and whether the captures are mirrored. Beside <em>Start import</em>, a line says what it will import.</li></ol>
+<p>From your second roll on, with a setup in your library, the folder step holds the whole import: once the folder is read, the roll's details sit under its frames and your setup on one line, so <kbd>Enter</kbd> imports it there. <kbd>U</kbd> changes the setup, on its own step, and <kbd>S</kbd> picks the film's other side.</p>
+<p>Then Halid reads the frames. The camera's own previews show at once. It finds each frame on its capture, samples the film base from the unexposed rebate, sets the roll's levels, and renders the converted frames. You can start as soon as the first ones are ready.</p>
+<h2 id="then">Then</h2>
+<p>The roll opens in <strong>Review</strong>, at its first frame: <a href="guide-lab-mode.html">Lab mode</a> goes on from there.</p></div>
+  <nav class="pn" aria-label="Previous and next guide">
+    <span></span>
+    <a class="pn-next" href="guide-flat-field.html"><span>Next<svg aria-hidden="true"><use href="#i-right"/></svg></span>How to shoot a flat-field</a>
+  </nav>
+</article>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul><li><a href="#what-halid-expects">What Halid expects</a></li><li><a href="#import">Import</a></li><li><a href="#then">Then</a></li></ul></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="download.html">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="guides.html" aria-current="page"><svg aria-hidden="true"><use href="#i-book"/></svg>Guides</a>
+  <a href="download.html" class="get"><svg aria-hidden="true"><use href="#i-down"/></svg>Get it</a>
+  <a href="guides.html#search"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+  <a href="https://github.com/halid-app/halid"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+</body>
+</html>

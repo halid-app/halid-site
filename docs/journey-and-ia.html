@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halid website: journey and site map</title>
+<style>
+:root {
+  --bg: #fafafc; --surface: #ffffff; --fg: #18182b; --fg-muted: #65657a;
+  --border: #d8d8e4; --accent: #4338ca;
+  --sans: "Hanken Grotesk", Inter, system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s7: 32px; --s8: 48px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18182b; --surface: #1f1f36; --fg: #f0f0f8; --fg-muted: #8888a8;
+    --border: #2a2a44; --accent: #7c6ff0;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: var(--sans); background: var(--bg); color: var(--fg);
+  padding: var(--s7); line-height: 1.5; margin: 0;
+}
+.visual-diagram {
+  margin: 0; padding: var(--s5);
+  background: var(--surface); border-radius: 8px;
+  border: 1px solid var(--border); overflow-x: auto;
+}
+.visual-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  color: var(--fg-muted); letter-spacing: 0.06em;
+  margin-bottom: var(--s4); text-transform: uppercase;
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: auto 16px 1fr 16px 1fr 16px 1fr 16px 1fr 16px 1fr;
+  align-items: center; padding: var(--s3) 0; row-gap: var(--s2);
+}
+.flow-node {
+  padding: var(--s2); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 4px;
+  text-align: center; min-width: 0;
+}
+.flow-node-step { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--accent); margin-bottom: 1px; }
+.flow-node-label { font-size: 11px; font-weight: 600; color: var(--fg); }
+.flow-node-detail { font-size: 10px; color: var(--fg-muted); margin-top: 1px; }
+.flow-node-icon { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--accent); }
+.flow-start { border-color: var(--accent); border-width: 2px; padding: var(--s2) var(--s3); }
+.flow-end { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+.flow-arrow { height: 1px; background: var(--border); position: relative; }
+.flow-arrow::after {
+  content: ''; position: absolute; right: 0; top: -3px;
+  border-left: 4px solid var(--border);
+  border-top: 3px solid transparent; border-bottom: 3px solid transparent;
+}
+.flow-gate { text-align: center; padding-top: var(--s1); }
+.flow-gate-connector { width: 1px; height: 10px; background: var(--border); margin: 0 auto; }
+.flow-gate-diamond {
+  width: 10px; height: 10px; background: var(--surface);
+  border: 1px solid var(--border);
+  transform: rotate(45deg); margin: 0 auto 4px;
+}
+.flow-gate-label { font-size: 10px; font-weight: 600; color: var(--fg-muted); }
+.flow-gate-action { font-size: 10px; color: var(--fg-muted); opacity: 0.6; }
+.flow-metric { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--border); font-size: 11px; }
+.flow-metric-value { font-weight: 600; color: var(--accent); }
+.flow-metric-label { color: var(--fg-muted); }
+.sitemap-tree { padding: var(--s2) 0; }
+.sitemap-root { margin-bottom: var(--s3); }
+.sitemap-root .sitemap-node-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--fg);
+}
+.sitemap-branches { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.sitemap-branch { flex: 1; min-width: 85px; }
+.sitemap-node {
+  padding: var(--s2); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 4px;
+  font-size: 11px; font-weight: 600; color: var(--fg);
+  margin-bottom: var(--s2);
+  display: flex; align-items: center; gap: var(--s1);
+}
+.sitemap-node-primary { border-color: var(--accent); border-width: 2px; }
+.sitemap-node-action {
+  background: var(--accent); color: white; border-color: var(--accent);
+}
+.sitemap-node-tag {
+  font-family: var(--mono); font-size: 9px;
+  color: var(--fg-muted); font-weight: 400; margin-left: auto;
+}
+.sitemap-node-action .sitemap-node-tag { color: rgba(255,255,255,0.7); }
+.sitemap-children {
+  padding-left: var(--s3); border-left: 1px dashed var(--border);
+}
+.sitemap-leaf {
+  font-size: 10.5px; color: var(--fg-muted);
+  padding: 2px 0; line-height: 1.4;
+}
+.stack { display: flex; flex-direction: column; gap: var(--s6); max-width: 1100px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="stack">
+
+<div class="visual-diagram">
+  <div class="visual-label">Flow 1: find and decide</div>
+  <div class="flow-grid">
+    <div class="flow-node flow-start">
+      <div class="flow-node-icon">?</div>
+      <div class="flow-node-label">Search or forum link</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">1</div>
+      <div class="flow-node-label">Land</div>
+      <div class="flow-node-detail">Home, or a guide</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">2</div>
+      <div class="flow-node-label">See the loop</div>
+      <div class="flow-node-detail">Strip, a key, Enter, next</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">3</div>
+      <div class="flow-node-label">See the result</div>
+      <div class="flow-node-detail">A real roll that matches</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">4</div>
+      <div class="flow-node-label">Trust it</div>
+      <div class="flow-node-detail">Work travels; open source; warning named</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node flow-end">
+      <div class="flow-node-step">5</div>
+      <div class="flow-node-label">Download page</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 3; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Landed on a guide?</div>
+      <div class="flow-gate-action">Header: Download; foot: what Halid is</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 7; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Reads my camera?</div>
+      <div class="flow-gate-action">What you need → camera list</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 11; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">On a phone?</div>
+      <div class="flow-gate-action">Get it on your computer</div>
+    </div>
+  </div>
+  <div class="flow-metric">
+    <span class="flow-metric-value">Home → /download</span>
+    <span class="flow-metric-label">share of home visits, from the cookie-free counter</span>
+  </div>
+</div>
+
+<div class="visual-diagram">
+  <div class="visual-label">Flow 2: install and first roll</div>
+  <div class="flow-grid">
+    <div class="flow-node flow-start">
+      <div class="flow-node-icon">↓</div>
+      <div class="flow-node-label">Download page</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">1</div>
+      <div class="flow-node-label">Right file</div>
+      <div class="flow-node-detail">System detected</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">2</div>
+      <div class="flow-node-label">Expect the warning</div>
+      <div class="flow-node-detail">Shown before the file</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">3</div>
+      <div class="flow-node-label">Install</div>
+      <div class="flow-node-detail">One extra click, with screenshots</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node">
+      <div class="flow-node-step">4</div>
+      <div class="flow-node-label">First launch</div>
+      <div class="flow-node-detail">Welcome asks about updates</div>
+    </div>
+    <div class="flow-arrow"></div>
+    <div class="flow-node flow-end">
+      <div class="flow-node-step">5</div>
+      <div class="flow-node-label">Your first roll</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 3; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Linux?</div>
+      <div class="flow-gate-action">AppImage or .deb</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 5; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Mac, happy in Terminal?</div>
+      <div class="flow-gate-action">Install script: no warning</div>
+    </div>
+    <div class="flow-gate" style="grid-column: 7; grid-row: 2;">
+      <div class="flow-gate-connector"></div>
+      <div class="flow-gate-diamond"></div>
+      <div class="flow-gate-label">Won't open?</div>
+      <div class="flow-gate-action">Troubleshooting → Ask on GitHub</div>
+    </div>
+  </div>
+  <div class="flow-metric">
+    <span class="flow-metric-value">Downloads, then update downloads</span>
+    <span class="flow-metric-label">GitHub's release counts; the first roll itself isn't tracked</span>
+  </div>
+</div>
+
+<div class="visual-diagram">
+  <div class="visual-label">Information architecture: Halid website</div>
+  <div class="sitemap-tree">
+    <div class="sitemap-root">
+      <span class="sitemap-node-label">halid (domain to come)</span>
+    </div>
+    <div class="sitemap-branches">
+      <div class="sitemap-branch">
+        <div class="sitemap-node sitemap-node-primary">
+          <span>Home</span>
+          <span class="sitemap-node-tag">/</span>
+        </div>
+        <div class="sitemap-children">
+          <div class="sitemap-leaf">The loop</div>
+          <div class="sitemap-leaf">The result</div>
+          <div class="sitemap-leaf">Your work travels</div>
+          <div class="sitemap-leaf">Safe and free</div>
+          <div class="sitemap-leaf">What you need</div>
+          <div class="sitemap-leaf">For labs (two lines, no contact yet)</div>
+        </div>
+      </div>
+      <div class="sitemap-branch">
+        <div class="sitemap-node">
+          <span>Guides</span>
+          <span class="sitemap-node-tag">/guides</span>
+        </div>
+        <div class="sitemap-children">
+          <div class="sitemap-leaf">Get started: install, first roll, flat-field, cameras</div>
+          <div class="sitemap-leaf">Correct a roll: lab mode, edit, several frames, keys</div>
+          <div class="sitemap-leaf">Finish and keep: export, library, files</div>
+          <div class="sitemap-leaf">Search (in the browser)</div>
+        </div>
+      </div>
+      <div class="sitemap-branch">
+        <div class="sitemap-node sitemap-node-action">
+          <span>Download</span>
+          <span class="sitemap-node-tag">/download</span>
+        </div>
+        <div class="sitemap-children">
+          <div class="sitemap-leaf">macOS</div>
+          <div class="sitemap-leaf">Windows</div>
+          <div class="sitemap-leaf">Linux</div>
+          <div class="sitemap-leaf">If it won't open</div>
+        </div>
+      </div>
+      <div class="sitemap-branch">
+        <div class="sitemap-node">
+          <span>Footer</span>
+          <span class="sitemap-node-tag">every page</span>
+        </div>
+        <div class="sitemap-children">
+          <div class="sitemap-leaf">GitHub (leaves the site)</div>
+          <div class="sitemap-leaf">What's new (GitHub, v1)</div>
+          <div class="sitemap-leaf">Privacy (/privacy)</div>
+          <div class="sitemap-leaf">Licence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

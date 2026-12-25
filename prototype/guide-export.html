@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Export · Halid</title>
+<meta name="description" content="Ctrl+E exports the open roll (or, in the library, the selected roll's pick). Ctrl+Shift+E exports the frame on show, or the selected frames.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top scrolled">
+  <a class="brand" href="index.html"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="btn btn-wax" href="download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<nav class="side" aria-label="Guides">
+<details open><summary>All guides</summary>
+<h2>Get started</h2><ul><li><a href="guide-first-roll.html">Your first roll</a></li><li><a href="guide-flat-field.html">How to shoot a flat-field</a></li><li><a href="guide-cameras.html">Supported cameras</a></li></ul>
+<h2>Correct a roll</h2><ul><li><a href="guide-lab-mode.html">Lab mode</a></li><li><a href="guide-edit.html">Edit's sidebar</a></li><li><a href="guide-several-frames.html">Several frames at once</a></li><li><a href="guide-keys.html">Keys</a></li></ul>
+<h2>Finish and keep</h2><ul><li><a href="guide-export.html" aria-current="page">Export</a></li><li><a href="guide-library.html">The library</a></li><li><a href="guide-files.html">Where your files are</a></li></ul>
+</details></nav><script>if (matchMedia('(max-width: 760px)').matches) document.querySelector('.side details').open = false;</script>
+<article>
+  <h1>Export</h1>
+  <aside class="newto"><strong>New to Halid?</strong> It turns camera scans of film negatives into photos, a whole roll at a time. Start with <a href="guide-first-roll.html">Your first roll</a>, or <a href="download.html">download it</a>.</aside>
+  <div class="prose"><p><kbd>Ctrl+E</kbd> exports the open roll (or, in the library, the selected roll's pick). <kbd>Ctrl+Shift+E</kbd> exports the frame on show, or the selected frames.</p>
+<h2 id="what-goes">What goes</h2>
+<p>The export dialog lists the frames that aren't accepted yet, and offers:</p>
+<ul><li><strong>Export accepted</strong> (the main button, <kbd>Enter</kbd>): the frames you accepted;</li><li><strong>Export all</strong> (<kbd>A</kbd>): every frame, the skipped ones too;</li><li><strong>Cancel</strong>.</li></ul>
+<p><kbd>F</kbd> switches between the whole roll and the frame on show. Exporting the frame on show always exports it, even a skipped one.</p>
+<h2 id="the-settings">The settings</h2>
+<p>The export settings are yours, not a roll's: every export, from any roll, uses them. They're in Edit's <strong>Export</strong> tab (<kbd>5</kbd>), and under <em>Settings</em> (<kbd>S</kbd>) in the export dialog.</p>
+<ul><li><strong>Format:</strong> 16-bit TIFF, Deflate-compressed (lossless, the default) or uncompressed, for further editing; or 8-bit JPEG, quality 92 by default, to share.</li><li><strong>Colour space:</strong> Adobe RGB (the default) for print and most editing, sRGB for the web and phones, or ProPhoto to keep every colour the film holds, with a 16-bit TIFF and a colour-managed editor. The profile is embedded. B&amp;W rolls are written as greyscale files.</li><li><strong>Size:</strong> full resolution, or a long edge from 500 to 20000 px. Halid never enlarges.</li><li><strong>Metadata:</strong> on by default, the files carry the scanning camera's details and the roll's (see <a href="#metadata">Metadata</a>). Turn it off for files you'd rather share bare.</li><li><strong>File name:</strong> a template of text and tokens. The default, <code>{original}</code>, is the RAW file's name. Type <code>{</code> for the tokens: <code>{original}</code>, <code>{roll}</code>, <code>{stock}</code>, <code>{scan}</code>, <code>{variant}</code>, <code>{frame}</code> (its number on the roll), <code>{n}</code> (its place in this export), <code>{shotDate}</code> and <code>{scanDate}</code>. Numbers take a width, <code>{frame:02}</code>, and <kbd>/</kbd> makes a folder. Names are lowercase with underscores: <code>Portra 400 · Aug 2026</code> becomes <code>portra_400_aug_2026</code>.</li><li><strong>Where:</strong> a folder named <code>export</code> in the scan's own folder (the default), or one folder you choose. A scan on a read-only drive asks for a folder.</li><li><strong>If a file exists:</strong> nothing is overwritten unless you say so. <strong>Keep both</strong> (the default) adds <code>_2</code>, or the next free number; <strong>Skip</strong> leaves the old file; <strong>Replace</strong> writes over it.</li></ul>
+<h2 id="metadata">Metadata</h2>
+<p>Each file carries its details inside it, in the two formats photo apps read. There's no separate file next to it.</p>
+<ul><li><strong>EXIF</strong>, the scanning camera's: its make, model and lens, the scan's exposure, and <strong>when the frame was scanned</strong>, copied from its RAW file. Photo apps such as Apple Photos, Lightroom and Google Photos file a picture by this date, so a roll shows up on the day you scanned it. The film camera is never written here; nor are the camera's serial number, its owner or a location.</li><li><strong>XMP</strong>, the roll's: the film stock, also as a keyword (so you can search a library for "Portra 400"), its process and box speed, the format, the dates the roll was shot, the film camera and lens, your notes, the roll's name and the frame's number. Lightroom, Capture One, darktable and digiKam show XMP; the roll's own fields are in Halid's namespace, <code>https://github.com/halid-app/halid/xmp/1.0/</code>, with the prefix <code>halid:</code> (<code>halid:stock</code>, <code>halid:shotStart</code>, <code>halid:notes</code> and so on).</li></ul>
+<p>Turn <strong>Metadata</strong> off and a file carries only its pixels and its colour profile.</p>
+<h2 id="presets">Presets</h2>
+<p>A <strong>preset</strong> is a name for every export setting: "Archive, TIFF" and "Web, small JPEG", say.</p>
+<ul><li><strong>Save as a preset…</strong> (or <em>Save as new…</em>) in the Export tab keeps the settings in use under a new name.</li><li>Choosing a preset sets every setting to it. Change one afterwards and the tab says <em>Changed since it was chosen</em>: <strong>Save</strong> puts the change into the preset, or <em>Save as new…</em> keeps both.</li><li><strong>Presets…</strong> renames and deletes them. Deleting one leaves the settings in use as they are.</li></ul>
+<h2 id="the-queue">The queue</h2>
+<p>Exports run in the background, one at a time, in the order you started them; Halid stays usable meanwhile. Each takes its frames, their names and the settings when you press Export, so a later change doesn't touch it.</p>
+<p><kbd>Ctrl+J</kbd> shows the queue: <kbd>↑</kbd> <kbd>↓</kbd> choose a job, <kbd>Backspace</kbd> cancels it (the frames already written stay), <kbd>Enter</kbd> shows its folder, and <kbd>C</kbd> clears the finished ones. A frame that can't be written (a full disk, a folder you can't write to, a RAW file gone) is reported with the reason, and the others go on. Quitting while an export runs asks first.</p></div>
+  <nav class="pn" aria-label="Previous and next guide">
+    <a class="pn-prev" href="guide-keys.html"><span><svg aria-hidden="true"><use href="#i-left"/></svg>Previous</span>Keys</a>
+    <a class="pn-next" href="guide-library.html"><span>Next<svg aria-hidden="true"><use href="#i-right"/></svg></span>The library</a>
+  </nav>
+</article>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul><li><a href="#what-goes">What goes</a></li><li><a href="#the-settings">The settings</a></li><li><a href="#metadata">Metadata</a></li><li><a href="#presets">Presets</a></li><li><a href="#the-queue">The queue</a></li></ul></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="download.html">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="guides.html" aria-current="page"><svg aria-hidden="true"><use href="#i-book"/></svg>Guides</a>
+  <a href="download.html" class="get"><svg aria-hidden="true"><use href="#i-down"/></svg>Get it</a>
+  <a href="guides.html#search"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+  <a href="https://github.com/halid-app/halid"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+</body>
+</html>

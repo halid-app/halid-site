@@ -1,0 +1,385 @@
+---
+import '../styles/tokens.css';
+import '../styles/home.css';
+import TabBar from '../components/TabBar.astro';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halid: your whole roll, developed in one sitting</title>
+<meta name="description" content="Halid turns camera scans of colour negatives into photos, a whole roll at a time, with a lab scanner's keyboard workflow. Free and open source for macOS, Windows and Linux.">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:image" content={new URL('/img/p_1123122.jpg', Astro.site).href}><link rel="canonical" href={new URL('/', Astro.site).href}>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grade" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR id="fr" type="gamma" amplitude="1" exponent="1" offset="0"/>
+      <feFuncG id="fg" type="gamma" amplitude="1" exponent="1" offset="0"/>
+      <feFuncB id="fb" type="gamma" amplitude="1" exponent="1" offset="0"/>
+    </feComponentTransfer>
+  </filter>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#top"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="/guides/">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <button class="keyhint" type="button" data-keys aria-label="Keyboard shortcuts">? for keys</button>
+    <a class="btn btn-wax" href="/download/" data-dl><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="sheet" aria-hidden="true"><div class="sheet-pan" id="sheet"></div></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="pitch">
+      <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+      <h1 id="h1">Your whole roll, developed in one sitting.</h1>
+      <p>A lab scanner's workflow for your camera scans. Every frame comes in corrected; a key moves one a step; Enter takes you to the next.</p>
+      <div class="acts">
+        <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
+        <a class="link-quiet" href="#lab">See how it works</a>
+      </div>
+      <p class="meta">Free and open source · macOS 13+, Windows 10/11, Linux</p>
+    </div>
+    <button class="pause" type="button" id="pause" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause motion</span></button>
+  </section>
+
+  <section class="band" aria-labelledby="h-compare">
+    <div class="wrap">
+      <div class="compare-head">
+        <h2 id="h-compare">Negative in. Photo out.</h2>
+        <p class="lede">One frame from a roll shot in Rotterdam. On the left, the camera scan of the negative. On the right, the photo Halid made of it. <strong>Drag to compare.</strong></p>
+      </div>
+      <div class="compare" id="compare">
+        <img src="/img/p_1123122.jpg" alt="A yellow harbour boat with red fittings in front of Rotterdam's towers, in clear colour." width="1600" height="1067">
+        <img class="neg" src="/img/n_1123122.jpg" alt="" width="1600" height="1067">
+        <span class="tag l">Negative</span><span class="tag r">Halid</span>
+        <div class="handle" aria-hidden="true"><span><svg><use href="#i-lr"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Show more of the negative or the photo">
+      </div>
+      <p class="cap"><b>_1123122.RW2</b> camera scan (its preview) &nbsp;becomes&nbsp; <b>_1123122-positive.tif</b> exported by Halid</p>
+    </div>
+  </section>
+
+  <section class="band" id="lab" aria-labelledby="h-lab" style="padding-top:0">
+    <div class="wrap lab">
+      <div class="lab-pic">
+        <div class="lab-frame"><img id="labimg" src="/img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" aria-hidden="true">OK</span></div>
+        <div class="readout" aria-live="polite"><span class="state" id="labstate">Frame 1 of 5 · Auto</span><span class="steps" id="labsteps">D0</span></div>
+        <div class="lab-strip" id="labstrip" role="group" aria-label="Frames in this demo"></div>
+      </div>
+      <div class="lab-text">
+        <h2 id="h-lab">Correct it like a lab operator.</h2>
+        <p class="lede">Halid opens every frame already corrected. When one is off, a key moves it one fixed step, the way a lab scanner's keyboard does. <strong>Enter</strong> accepts it and takes you to the next.</p>
+        <div class="keys" id="keys">
+          <div class="grp"><button class="cap-key" data-k="w" aria-label="Density plus (W)"><b>W</b><span>D+</span></button><button class="cap-key" data-k="s" aria-label="Density minus (S)"><b>S</b><span>D−</span></button><small>Density</small></div>
+          <div class="grp"><button class="cap-key" data-k="u" aria-label="Cyan plus (U)"><b>U</b><span>C+</span></button><button class="cap-key" data-k="j" aria-label="Cyan minus (J)"><b>J</b><span>C−</span></button><small>Cyan</small></div>
+          <div class="grp"><button class="cap-key" data-k="i" aria-label="Magenta plus (I)"><b>I</b><span>M+</span></button><button class="cap-key" data-k="k" aria-label="Magenta minus (K)"><b>K</b><span>M−</span></button><small>Magenta</small></div>
+          <div class="grp"><button class="cap-key" data-k="o" aria-label="Yellow plus (O)"><b>O</b><span>Y+</span></button><button class="cap-key" data-k="l" aria-label="Yellow minus (L)"><b>L</b><span>Y−</span></button><small>Yellow</small></div>
+          <button class="cap-key enter" data-k="enter" aria-label="Accept and go to the next frame (Enter)"><b>Enter</b><span>accept</span></button>
+        </div>
+        <p class="try"><span class="t-key">Try it: press the keys or click them.</span><span class="t-touch">Try it: tap the keys. On a computer each one is a single key, W, S, U, J and so on, so your hands never leave the keyboard.</span> This demo runs in your browser on finished photos; in Halid each step works on the negative itself. <kbd>+D</kbd> makes a frame darker, <kbd>+C</kbd> more cyan, like a lab printer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-roll" style="padding-left:0;padding-right:0;padding-top:0">
+    <div class="wrap" style="padding:0 var(--gutter)">
+      <h2 id="h-roll">A roll that looks like one roll.</h2>
+      <p class="lede">Halid samples the film base from the rebate between frames and sets levels for the roll as a whole. Frames shot in the same light come out matching, and you correct the few that need it.</p>
+    </div>
+    <div class="filmstrip" tabindex="0" aria-label="Six frames from one roll shot on the Danish coast">
+      <ol>
+        <li><img src="/img/p_1122801.jpg" alt="A wheat field under a wide pale sky." loading="lazy"><span class="ed">1</span><span class="ed r">1A</span></li>
+        <li><img src="/img/p_1122803.jpg" alt="Long grass on a cliff above a calm grey sea." loading="lazy"><span class="ed">2</span><span class="ed r">2A</span></li>
+        <li><img src="/img/p_1122809.jpg" alt="Dunes and gorse along the coast, sea to the right." loading="lazy"><span class="ed">3</span><span class="ed r">3A</span></li>
+        <li><img src="/img/p_1122821.jpg" alt="A curving bay seen from a grassy headland." loading="lazy"><span class="ed">4</span><span class="ed r">4A</span></li>
+        <li><img src="/img/p_1122823.jpg" alt="Two wind-bent pine trees in golden grass." loading="lazy"><span class="ed">5</span><span class="ed r">5A</span></li>
+        <li><img src="/img/p_1122825.jpg" alt="A single leaning pine on a dune." loading="lazy"><span class="ed">6</span><span class="ed r">6A</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-files" style="padding-top:0">
+    <div class="wrap files">
+      <div class="tree" aria-label="A scan folder on a network drive: the .halid folder sits beside the RAW files">
+        <div>Photos/2026/2026-02-15/</div>
+        <div class="i1">negatives/</div>
+        <div class="i2 hl"><span class="loopwrap">.halid/<svg class="mark" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path style="--len:700" d="M40 34 C 90 6, 230 6, 272 30 C 300 50, 290 82, 250 92 C 190 104, 70 100, 30 80 C 4 64, 14 30, 70 18 C 90 14, 110 12, 130 12"/></svg></span><span class="note">your edits</span></div>
+        <div class="i2">_1123106.RW2</div>
+        <div class="i2">_1123108.RW2</div>
+        <div class="i2">_1123122.RW2</div>
+        <div class="i2">…</div>
+        <div class="i1">_1123122-positive.tif</div>
+      </div>
+      <div>
+        <h2 id="h-files">Your work lives with your scans.</h2>
+        <p class="lede">Corrections, crops and picks are saved in a <strong>.halid</strong> folder beside the RAW files, not in a catalogue on one computer. Keep your scans on a NAS or an external drive, and carry on from any Mac, Windows or Linux computer.</p>
+        <ul class="limits">
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span>Open a roll on one computer at a time.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span>Each computer keeps its own list of rolls. Import the folder once and your work is there.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-picks" style="padding-top:0">
+    <div class="wrap">
+      <div class="compare-head" style="margin-bottom:0">
+        <h2 id="h-picks">Shot on film. Finished in Halid.</h2>
+        <p class="lede">Frames from rolls shot in Denmark, Japan and the Netherlands. <strong>Hover or tap one</strong> to see the negative it came from.</p>
+      </div>
+      <div class="picks" id="picks"></div>
+    </div>
+  </section>
+
+  <section class="band close" id="download" aria-labelledby="h-close" style="padding-top:0">
+    <div class="wrap">
+      <div class="close-grid">
+        <div>
+          <h2 id="h-close">Free. Open source. Yours.</h2>
+          <p class="lede">No subscription, no account, no catalogue to be locked into. Halid sends nothing home unless you say yes to update checks.</p>
+          <div class="acts">
+            <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
+            <a class="link-quiet" href="/download/">How to install</a>
+          </div>
+          <p class="others">All systems: <a href="/download/#macos">macOS 13+</a> · <a href="/download/#windows">Windows 10/11</a> · <a href="/download/#linux">Linux x86-64</a></p>
+        </div>
+        <div class="beta"><strong>A public beta, not signed yet.</strong>Apple and Microsoft haven't signed Halid yet, so your computer asks once before opening it. The install guide shows exactly what to click, and why it's safe.</div>
+      </div>
+      <div class="guides" id="guides">
+        <div class="guide"><h3>Get started</h3><ul><li><a href="/download/">Install</a></li><li><a href="/guides/first-roll/">Your first roll</a></li><li><a href="/guides/flat-field/">How to shoot a flat-field</a></li><li><a href="/guides/cameras/">Supported cameras</a></li></ul></div>
+        <div class="guide"><h3>Correct a roll</h3><ul><li><a href="/guides/lab-mode/">Lab mode</a></li><li><a href="/guides/edit/">Edit's sidebar</a></li><li><a href="/guides/several-frames/">Several frames at once</a></li><li><a href="/guides/keys/">Keys</a></li></ul></div>
+        <div class="guide"><h3>Finish and keep</h3><ul><li><a href="/guides/export/">Export</a></li><li><a href="/guides/library/">The library</a></li><li><a href="/guides/files/">Where your files are</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+    <div class="edgeprint" aria-hidden="true">HALID 400 &nbsp; 1 &nbsp; 1A &nbsp; 2 &nbsp; 2A &nbsp; 3 &nbsp; 3A &nbsp; 4 &nbsp; 4A &nbsp; 5 &nbsp; 5A &nbsp; 6 &nbsp; 6A &nbsp; 7 &nbsp; 7A &nbsp; 8 &nbsp; 8A &nbsp; 9 &nbsp; 9A &nbsp; 10 &nbsp; 10A &nbsp; 11 &nbsp; 11A &nbsp; 12 &nbsp; 12A</div>
+  </div>
+</footer>
+
+<TabBar />
+
+<dialog id="keysdlg" aria-labelledby="keys-title">
+  <h2 id="keys-title">Keys</h2>
+  <dl>
+    <dt><kbd>?</kbd></dt><dd>This list</dd>
+    <dt><kbd>D</kbd></dt><dd>Download</dd>
+    <dt><kbd>G</kbd></dt><dd>Guides</dd>
+    <dt><kbd>W</kbd> <kbd>S</kbd> …</dt><dd>The lab demo, when it's on screen</dd>
+  </dl>
+  <div class="row"><span>Single-key shortcuts</span><button class="switch" role="switch" aria-checked="true" id="keysw" aria-label="Single-key shortcuts"></button></div>
+  <form method="dialog" style="margin-top:24px"><button class="btn btn-ghost">Close</button></form>
+</dialog>
+
+<dialog id="getdlg" aria-labelledby="get-title">
+  <h2 id="get-title">Get it on your computer</h2>
+  <p style="color:var(--paper-2);margin:0 0 24px">Halid runs on macOS, Windows and Linux, not on phones. Send yourself the link and download it there.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn btn-wax" type="button" id="sharebtn">Share link</button>
+    <form method="dialog"><button class="btn btn-ghost">Not now</button></form>
+  </div>
+</dialog>
+
+<script is:inline>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ids = ['1123108','1122801','1123122','1122884','1122823','1123116','1122852','1122888','1123124','1122809','1122882','1123106','1122825','1122898','1122803','1122821'];
+  const order = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,2,5,9,0,7,12,3,10,14,1,8,4,11,6];
+  const sheet = document.getElementById('sheet');
+  let n = 1;
+  order.forEach((k, i) => {
+    const id = ids[k];
+    const row = Math.floor(i / 6), col = i % 6;
+    const c = document.createElement('div');
+    c.className = 'cell';
+    c.style.setProperty('--i', row + col);
+    c.innerHTML = `<div class="frame"><img class="neg" src="/img/hn_${id}.jpg" alt="" decoding="async"><img class="pos" src="/img/hp_${id}.jpg" alt="" decoding="async"></div><span class="ed">${n}&nbsp;&nbsp;&nbsp;${n}A</span>`;
+    if (i === 10) {
+      c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:3.2s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%">D+1</span>`;
+    }
+    sheet.appendChild(c);
+    n++;
+  });
+
+  // draw marks when seen
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { threshold: .4 });
+  const watchMarks = root => root.querySelectorAll('.mark').forEach(m => io.observe(m));
+  watchMarks(document);
+
+  // pause
+  const hero = document.querySelector('.hero');
+  const pause = document.getElementById('pause');
+  pause.addEventListener('click', () => {
+    const on = hero.classList.toggle('paused');
+    pause.setAttribute('aria-pressed', on);
+    pause.querySelector('use').setAttribute('href', on ? '#i-play' : '#i-pause');
+    pause.querySelector('span').textContent = on ? 'Play motion' : 'Pause motion';
+  });
+
+  // header border
+  const top = document.getElementById('top');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // OS-aware download
+  const ua = navigator.userAgent;
+  const phone = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua) && innerWidth < 1100);
+  const os = /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : /Linux|X11/i.test(ua) ? 'Linux' : '';
+  document.querySelectorAll('[data-dl-label]').forEach(el => {
+    if (phone) el.textContent = el.closest('.top') ? 'Get it' : 'Get it on your computer';
+    else if (os) el.textContent = el.closest('.top') ? 'Download' : `Download for ${os}`;
+  });
+  const osKey = { macOS: 'macos', Windows: 'windows', Linux: 'linux' }[os];
+  if (osKey && !phone) document.querySelectorAll('[data-get]').forEach(a => a.href = '/download/?start=' + osKey);
+  const getdlg = document.getElementById('getdlg');
+  const openGet = e => { if (phone) { e.preventDefault(); getdlg.showModal(); } };
+  document.querySelectorAll('[data-get]').forEach(a => a.addEventListener('click', openGet));
+  document.querySelector('[data-sheet]')?.addEventListener('click', () => getdlg.showModal());
+  const sharebtn = document.getElementById('sharebtn');
+  const url = location.origin + location.pathname + '#download';
+  if (!navigator.share) sharebtn.textContent = 'Copy link';
+  sharebtn.addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: 'Halid', url }); } catch {} }
+    else { await navigator.clipboard.writeText(url); sharebtn.textContent = 'Copied'; }
+  });
+
+  // compare
+  const cmp = document.getElementById('compare');
+  const range = cmp.querySelector('input');
+  range.addEventListener('input', () => cmp.style.setProperty('--x', range.value + '%'));
+
+  // lab demo
+  const frames = [
+    { id: '1123106', alt: 'A shop window with a red post box, Alice in Wonderland figures behind the glass.' },
+    { id: '1123108', alt: 'The front of a red Mini parked on brick paving.' },
+    { id: '1123116', alt: 'A red 2CV parked on a quiet street.' },
+    { id: '1122882', alt: 'A red shrine front with white paper lanterns.' },
+    { id: '1123124', alt: 'An old steel crane against a blue sky with clouds.' },
+  ];
+  const strip = document.getElementById('labstrip');
+  const img = document.getElementById('labimg');
+  const st = document.getElementById('labstate'), sp = document.getElementById('labsteps'), stamp = document.getElementById('stamp');
+  let cur = 0; let steps = { d: 0, c: 0, m: 0, y: 0 };
+  const accepted = new Set();
+  frames.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<img src="/img/p_${f.id}.jpg" alt="Frame ${i + 1}" loading="lazy"><span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span>`;
+    b.addEventListener('click', () => go(i));
+    strip.appendChild(b);
+  });
+  const fmt = () => {
+    const parts = [['D', steps.d], ['C', steps.c], ['M', steps.m], ['Y', steps.y]].filter(p => p[1]).map(([k, v]) => k + (v > 0 ? '+' : '−') + Math.abs(v));
+    return parts.length ? parts.join(' ') : 'D0';
+  };
+  const grade = () => {
+    const d = Math.pow(1.13, steps.d);
+    document.getElementById('fr').setAttribute('exponent', (d * Math.pow(1.09, steps.c)).toFixed(3));
+    document.getElementById('fg').setAttribute('exponent', (d * Math.pow(1.09, steps.m)).toFixed(3));
+    document.getElementById('fb').setAttribute('exponent', (d * Math.pow(1.09, steps.y)).toFixed(3));
+    const any = steps.d || steps.c || steps.m || steps.y;
+    st.textContent = `Frame ${cur + 1} of ${frames.length} · ` + (accepted.has(cur) ? 'Accepted' : any ? 'Corrected' : 'Auto');
+    sp.textContent = fmt();
+  };
+  function go(i) {
+    cur = (i + frames.length) % frames.length;
+    steps = { d: 0, c: 0, m: 0, y: 0 };
+    img.style.opacity = 0;
+    setTimeout(() => { img.src = `/img/p_${frames[cur].id}.jpg`; img.alt = frames[cur].alt; img.style.opacity = 1; }, 180);
+    [...strip.children].forEach((b, j) => { b.setAttribute('aria-current', j === cur); b.classList.toggle('accepted', accepted.has(j)); });
+    grade();
+  }
+  const map = { w: ['d', 1], s: ['d', -1], u: ['c', 1], j: ['c', -1], i: ['m', 1], k: ['m', -1], o: ['y', 1], l: ['y', -1] };
+  const press = (k, big) => {
+    const cap = document.querySelector(`.cap-key[data-k="${k}"]`);
+    if (cap) { cap.classList.add('down'); setTimeout(() => cap.classList.remove('down'), 140); }
+    if (k === 'enter') {
+      accepted.add(cur);
+      stamp.classList.add('on');
+      [...strip.children][cur].classList.add('accepted');
+      grade();
+      setTimeout(() => { stamp.classList.remove('on'); go(cur + 1); }, 650);
+      return;
+    }
+    const [ch, v] = map[k];
+    steps[ch] = Math.max(-12, Math.min(12, steps[ch] + v * (big ? 4 : 1)));
+    accepted.delete(cur);
+    grade();
+  };
+  document.getElementById('keys').addEventListener('click', e => { const b = e.target.closest('.cap-key'); if (b) press(b.dataset.k, e.shiftKey); });
+  go(0);
+
+  // picks
+  const picks = [
+    ['1122884', 'The Enoshima lighthouse tower above rooftops at golden hour.', 'loop'],
+    ['1123047', 'A green public phone at night, lit by a sign.', 'tall'],
+    ['1122852', 'Golden grass under a blue sky.', ''],
+    ['1122888', 'A bay at dusk seen from a hill.', 'note'],
+    ['1123124', 'An old steel crane against a blue sky.', ''],
+    ['1122898', 'A narrow street at night with a red light.', ''],
+    ['1123116', 'A red 2CV on a quiet street.', 'corners'],
+  ];
+  const pk = document.getElementById('picks');
+  picks.forEach(([id, alt, kind]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick' + (kind === 'tall' ? ' tall' : '');
+    b.setAttribute('aria-label', alt + ' Show the negative.');
+    let mark = '';
+    if (kind === 'loop') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:900" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg>`;
+    if (kind === 'corners') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:500" d="M30 70 L30 28 L78 28 M222 172 L270 172 L270 128"/></svg>`;
+    if (kind === 'note') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:300" d="M60 186 C 120 178, 200 180, 250 186"/></svg><span class="note" style="right:2%;top:-24%">D+1 C−1</span>`;
+    b.innerHTML = `<div class="frame" style="position:absolute;inset:0"><img src="/img/p_${id}.jpg" alt="" loading="lazy"><img class="n" src="/img/n_${id}.jpg" alt="" loading="lazy"></div>${mark}`;
+    b.addEventListener('click', () => b.classList.toggle('flip'));
+    pk.appendChild(b);
+  });
+  watchMarks(pk);
+  
+
+  // site keys
+  const dlg = document.getElementById('keysdlg'), sw = document.getElementById('keysw');
+  let keysOn = localStorage.getItem('halid-keys') !== 'off';
+  sw.setAttribute('aria-checked', keysOn);
+  sw.addEventListener('click', () => { keysOn = !keysOn; sw.setAttribute('aria-checked', keysOn); localStorage.setItem('halid-keys', keysOn ? 'on' : 'off'); });
+  document.querySelectorAll('[data-keys]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  const labSec = document.getElementById('lab');
+  let labVisible = false;
+  new IntersectionObserver(([e]) => labVisible = e.isIntersecting, { threshold: .35 }).observe(labSec);
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    if (!keysOn) return;
+    const k = e.key.toLowerCase();
+    if (labVisible && (k in map || k === 'enter') && !(k === 'enter' && e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); return; }
+    if (e.key === '?') { e.preventDefault(); dlg.showModal(); }
+    else if (k === 'd') { location.href = '/download/'; }
+    else if (k === 'g') { location.href = '/guides/'; }
+  });
+})();
+</script>
+</body>
+</html>

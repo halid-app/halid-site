@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halid: your whole roll, developed in one sitting</title>
+<meta name="description" content="Halid turns camera scans of colour negatives into photos, a whole roll at a time, with a lab scanner's keyboard workflow. Free and open source for macOS, Windows and Linux.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23141414%27/%3E%3Crect x=%277%27 y=%2711%27 width=%2718%27 height=%2710%27 fill=%27%23999%27/%3E%3Cpath d=%27M16 22l1 2h-2z%27 fill=%27%23f48d2f%27/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jbmono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url(fonts/marker.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --rebate: #0b0a09;
+  --rebate-2: #151311;
+  --rebate-3: #1f1c19;
+  --paper: #f2efe8;
+  --paper-2: #b4afa5;
+  --edge: #c29b62;
+  --wax: #f2a23a;
+  --wax-ink: #1c1206;
+  --line: #2c2824;
+  --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --marker: "Permanent Marker", "Comic Sans MS", cursive;
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1360px;
+  --ease: cubic-bezier(.2,.7,.1,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--rebate); color: var(--paper); font: 400 18px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--wax); outline-offset: 3px; border-radius: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--wax); color: var(--wax-ink); padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font: 700 17px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s var(--ease), background-color .2s; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-wax { background: var(--wax); color: var(--wax-ink); }
+.btn-wax:hover { background: #ffb24f; transform: translateY(-1px); }
+.btn-wax:active { transform: translateY(1px); }
+.link-quiet { font-weight: 600; text-decoration: underline; text-decoration-color: var(--wax); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.link-quiet:hover { color: var(--wax); }
+
+/* header */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 32px; padding: 14px var(--gutter); background: var(--rebate); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.top.scrolled { border-bottom-color: var(--line); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 800 22px/1 var(--sans); letter-spacing: -0.02em; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.top nav { display: flex; gap: 28px; margin-left: auto; align-items: center; }
+.top nav a:not(.btn) { text-decoration: none; font-weight: 600; font-size: 16px; padding: 10px 2px; }
+.top nav a:not(.btn):hover { color: var(--wax); }
+.top .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.keyhint { font: 500 13px/1 var(--mono); color: var(--paper-2); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.keyhint:hover { color: var(--paper); border-color: var(--paper-2); }
+
+/* hero: a contact sheet that develops */
+.hero { position: relative; height: 100svh; min-height: 680px; overflow: hidden; background: var(--rebate); }
+.sheet { position: absolute; inset: -12% -10%; transform: rotate(-4deg); }
+.sheet-pan { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; animation: pan 90s linear infinite alternate; }
+@keyframes pan { from { transform: translate3d(0,0,0); } to { transform: translate3d(-6%, -14%, 0); } }
+.strip-row { display: contents; }
+.cell { position: relative; aspect-ratio: 3 / 2.62; padding: 7% 4% 9%; background:
+  radial-gradient(circle at 50% 50%, var(--rebate-3) 0 38%, transparent 40%) 0 3% / 11% 6% repeat-x,
+  radial-gradient(circle at 50% 50%, var(--rebate-3) 0 38%, transparent 40%) 0 97% / 11% 6% repeat-x,
+  var(--rebate); }
+.cell .ed { position: absolute; left: 6%; bottom: 1.5%; font: 600 11px/1 var(--mono); color: var(--edge); letter-spacing: .08em; white-space: nowrap; }
+.frame { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2px; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame .pos { opacity: 0; animation: develop 2.4s var(--ease) forwards; animation-delay: calc(var(--i) * 140ms + 600ms); }
+@keyframes develop { 0% { opacity: 0; filter: blur(6px) saturate(.2); } 60% { opacity: 1; } 100% { opacity: 1; filter: none; } }
+.mark { position: absolute; pointer-events: none; overflow: visible; }
+.mark path { fill: none; stroke: var(--wax); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len, 1200); stroke-dashoffset: var(--len, 1200); }
+.mark path { transition: stroke-dashoffset 1.2s var(--ease) var(--d, 0s); }
+.mark.drawn path { stroke-dashoffset: 0; }
+.note { position: absolute; font: 400 clamp(22px, 2.2vw, 34px)/1 var(--marker); color: var(--wax); transform: rotate(-8deg); opacity: 0; transition: opacity .5s ease .9s; pointer-events: none; white-space: nowrap; }
+.drawn ~ .note, .note.on, .loopwrap:has(.drawn) ~ .note { opacity: 1; }
+.loopwrap { position: relative; display: inline-block; }
+.loopwrap .mark { inset: -38% -22%; width: 144%; height: 176%; }
+.tree .hl { position: relative; }
+.tree .hl .note { left: 11ch; top: -6px; }
+
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,10,9,.55), rgba(11,10,9,0) 60%), linear-gradient(0deg, rgba(11,10,9,.65), rgba(11,10,9,0) 45%); pointer-events: none; }
+.pitch { position: absolute; left: var(--gutter); bottom: clamp(28px, 7vh, 80px); width: min(700px, calc(100% - 2 * var(--gutter))); background: var(--rebate); padding: clamp(28px, 3.4vw, 52px); }
+.pitch h1 { margin: 0 0 20px; font-weight: 850; font-size: clamp(46px, 6.4vw, 96px); line-height: .94; letter-spacing: -0.035em; text-wrap: balance; }
+.pitch p { margin: 0 0 30px; font-size: clamp(18px, 1.4vw, 21px); color: var(--paper-2); max-width: 34em; }
+.pitch .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.pitch .meta { margin: 26px 0 0; font: 500 13px/1.6 var(--mono); color: var(--paper-2); letter-spacing: .02em; }
+.corner { position: absolute; width: 34px; height: 34px; border: 0 solid var(--wax); }
+.corner.tl { left: -10px; top: -10px; border-top-width: 5px; border-left-width: 5px; border-radius: 6px 0 0 0; }
+.corner.br { right: -10px; bottom: -10px; border-bottom-width: 5px; border-right-width: 5px; border-radius: 0 0 6px 0; }
+.pause { position: absolute; right: var(--gutter); bottom: clamp(28px, 7vh, 80px); display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #4a443d; background: var(--rebate); color: var(--paper); font: 600 14px/1 var(--sans); cursor: pointer; }
+.pause svg { width: 16px; height: 16px; }
+.paused .sheet-pan { animation-play-state: paused; }
+
+/* sections */
+section.band { padding: clamp(96px, 13vw, 190px) var(--gutter); }
+.wrap { max-width: var(--max); margin: 0 auto; }
+h2 { margin: 0 0 24px; font-weight: 850; font-size: clamp(40px, 5.4vw, 84px); line-height: .96; letter-spacing: -0.035em; text-wrap: balance; }
+.lede { font-size: clamp(19px, 1.5vw, 22px); color: var(--paper-2); max-width: 36em; margin: 0; }
+.lede strong { color: var(--paper); font-weight: 600; }
+.cap { font: 500 13px/1.6 var(--mono); color: var(--paper-2); margin: 18px 0 0; }
+.cap b { color: var(--edge); font-weight: 600; }
+
+/* compare */
+.compare-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+.compare { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 4px; background: var(--rebate-2); --x: 50%; touch-action: pan-y; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .neg { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: var(--wax); pointer-events: none; }
+.handle span { position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--wax); display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+.handle svg { width: 26px; height: 26px; color: var(--wax-ink); }
+.compare:has(input:focus-visible) .handle span { outline: 3px solid var(--paper); outline-offset: 3px; }
+.tag { position: absolute; top: 18px; padding: 8px 12px; background: var(--rebate); font: 600 13px/1 var(--mono); border-radius: 4px; pointer-events: none; }
+.tag.l { left: 18px; } .tag.r { right: 18px; }
+
+/* lab demo */
+.lab { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.lab-pic { position: relative; }
+.lab-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 4px; background: var(--rebate-2); }
+.lab-frame img { width: 100%; height: 100%; object-fit: cover; filter: url(#grade); transition: opacity .35s; }
+.readout { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; font: 600 15px/1 var(--mono); }
+.readout .state { color: var(--paper-2); font-weight: 500; }
+.readout .steps { color: var(--wax); min-width: 8ch; text-align: right; }
+.lab-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+.lab-strip button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; aspect-ratio: 3/2; overflow: hidden; }
+.lab-strip button img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .2s; }
+.lab-strip button[aria-current="true"] { border-color: var(--wax); }
+.lab-strip button[aria-current="true"] img, .lab-strip button:hover img { opacity: 1; }
+.lab-strip .ok { position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--wax); display: none; place-items: center; }
+.lab-strip .ok svg { width: 14px; height: 14px; color: var(--wax-ink); }
+.lab-strip button.accepted .ok { display: grid; }
+.stamp { position: absolute; right: 6%; top: 8%; font: 400 clamp(30px, 3.4vw, 52px)/1 var(--marker); color: var(--wax); transform: rotate(-10deg) scale(.6); opacity: 0; transition: transform .35s var(--ease), opacity .25s; pointer-events: none; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.stamp.on { opacity: 1; transform: rotate(-10deg) scale(1); }
+.keys { margin-top: 40px; display: grid; grid-template-columns: repeat(4, auto) 1fr; gap: 12px 12px; align-items: center; justify-content: start; }
+.keys .grp { display: grid; gap: 8px; justify-items: center; }
+.keys .grp small { font: 600 12px/1 var(--mono); color: var(--paper-2); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+.cap-key { width: 64px; height: 60px; border-radius: 10px; border: 1px solid #4a443d; border-bottom-width: 4px; background: var(--rebate-2); color: var(--paper); font: 700 20px/1 var(--mono); cursor: pointer; display: grid; place-items: center; transition: transform .08s, background-color .15s, border-color .15s; }
+.cap-key b { font-weight: 700; }
+.t-touch { display: none; }
+@media (hover: none) { .t-touch { display: inline; } .t-key { display: none; } }
+.cap-key span { display: block; font: 500 11px/1 var(--mono); color: var(--paper-2); margin-top: 4px; }
+.cap-key:hover { border-color: var(--paper-2); }
+.cap-key.down { transform: translateY(3px); border-bottom-width: 1px; background: var(--wax); color: var(--wax-ink); border-color: var(--wax); }
+.cap-key.down span { color: var(--wax-ink); }
+.cap-key.enter { width: 120px; height: 128px; align-self: stretch; }
+.try { margin-top: 28px; font-size: 16px; color: var(--paper-2); max-width: 30em; }
+.try kbd { font: 600 14px var(--mono); color: var(--paper); border: 1px solid #4a443d; border-radius: 5px; padding: 2px 7px; }
+
+/* film strip */
+.filmstrip { margin-top: 64px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #4a443d transparent; padding-bottom: 12px; }
+.filmstrip ol { list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; width: max-content; }
+.filmstrip li { position: relative; width: clamp(280px, 32vw, 460px); padding: 46px 10px 52px; scroll-snap-align: start; background:
+  radial-gradient(circle, var(--rebate-3) 0 46%, transparent 50%) 6px 12px / 30px 22px repeat-x,
+  radial-gradient(circle, var(--rebate-3) 0 46%, transparent 50%) 6px calc(100% - 12px) / 30px 22px repeat-x,
+  #070605; }
+.filmstrip li img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 2px; }
+.filmstrip .ed { position: absolute; left: 16px; bottom: 16px; font: 600 12px/1 var(--mono); color: var(--edge); letter-spacing: .1em; }
+.filmstrip .ed.r { left: auto; right: 16px; }
+
+/* files */
+.files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); align-items: center; }
+.tree { position: relative; background: var(--rebate-2); border-radius: 6px; padding: 36px 40px; font: 500 clamp(14px, 1.15vw, 17px)/2 var(--mono); color: var(--paper-2); }
+.tree .hl { color: var(--paper); font-weight: 700; }
+.tree .i1 { padding-left: 2.2ch; } .tree .i2 { padding-left: 4.4ch; }
+.tree .note { position: absolute; font-size: clamp(20px, 1.8vw, 28px); }
+.limits { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 14px; }
+.limits li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; color: var(--paper-2); font-size: 17px; }
+.limits svg { width: 22px; height: 22px; color: var(--wax); margin-top: 3px; }
+
+/* picks */
+.picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.4vw, 20px); margin-top: 64px; }
+.pick { position: relative; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 3/2; border-radius: 3px; overflow: visible; }
+.pick.tall { grid-row: span 2; aspect-ratio: auto; }
+.pick .frame { border-radius: 3px; }
+.pick .frame .n { opacity: 0; transition: opacity .45s var(--ease); }
+.pick:hover .frame .n, .pick:focus-visible .frame .n, .pick.flip .frame .n { opacity: 1; }
+.pick .mark { inset: -8%; width: 116%; height: 116%; }
+
+/* close */
+.close { text-align: left; }
+.close-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.close .acts { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 36px; }
+.others { font: 500 14px/1.7 var(--mono); color: var(--paper-2); margin-top: 18px; }
+.others a { color: var(--paper); }
+.beta { background: var(--rebate-2); border-radius: 6px; padding: 28px 32px; font-size: 17px; color: var(--paper-2); }
+.beta strong { color: var(--paper); display: block; font-size: 19px; margin-bottom: 8px; }
+.guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: clamp(72px, 9vw, 140px); }
+.guide { background: var(--rebate-2); border-radius: 6px; padding: 30px 32px 30px; }
+.guide a { text-decoration: none; display: block; padding: 3px 0; }
+.guide a:hover { color: var(--paper); text-decoration: underline; text-decoration-color: var(--wax); text-underline-offset: 4px; }
+.guide h3 { margin: 0 0 14px; font-size: 26px; letter-spacing: -0.02em; font-weight: 800; }
+.guide ul { list-style: none; margin: 0; padding: 0; color: var(--paper-2); font-size: 16px; line-height: 1.9; }
+
+footer { border-top: 1px solid var(--line); padding: 40px var(--gutter) 48px; font-size: 15px; color: var(--paper-2); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
+footer nav { display: flex; gap: 24px; margin-left: auto; }
+footer .edgeprint { width: 100%; font: 600 12px/1 var(--mono); color: var(--edge); letter-spacing: .24em; white-space: nowrap; overflow: hidden; }
+
+/* keys dialog and phone sheet */
+dialog { border: 1px solid var(--line); border-radius: 12px; background: var(--rebate-2); color: var(--paper); padding: 32px; width: min(520px, 92vw); }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog h2 { font-size: 32px; margin-bottom: 18px; }
+dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; margin: 0 0 24px; }
+dialog dt kbd { font: 700 15px var(--mono); border: 1px solid #4a443d; border-bottom-width: 3px; border-radius: 6px; padding: 3px 9px; }
+dialog dd { margin: 0; color: var(--paper-2); }
+dialog .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.switch { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 1px solid #4a443d; background: var(--rebate-3); cursor: pointer; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper-2); transition: transform .2s var(--ease), background-color .2s; }
+.switch[aria-checked="true"] { background: var(--wax); border-color: var(--wax); }
+.switch[aria-checked="true"]::after { transform: translateX(22px); background: var(--wax-ink); }
+.btn-ghost { background: none; color: var(--paper); border: 1px solid #4a443d; }
+
+.tabbar { display: none; }
+
+/* phone */
+@media (max-width: 760px) {
+  body { font-size: 17px; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .top { padding: 12px 20px; }
+  .top nav { display: none; }
+  .hero { min-height: 640px; }
+  .sheet { inset: -6% -60% -6% -40%; }
+  .cell .ed { font-size: 9px; }
+  .pitch { left: 12px; right: 12px; width: auto; bottom: 88px; padding: 26px 22px 28px; }
+  .pitch h1 { font-size: clamp(40px, 11vw, 52px); }
+  .pitch p { font-size: 17px; margin-bottom: 22px; }
+  .pitch .meta { font-size: 12px; }
+  .pause { bottom: 24px; right: 12px; min-height: 40px; }
+  .compare-head, .lab, .files, .close-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lab { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .lab-pic, .lab-text { display: contents; }
+  .lab-text h2 { order: 1; }
+  .lab-text .lede { order: 2; margin-bottom: 28px; }
+  .lab-frame { order: 3; position: sticky; top: 64px; z-index: 2; }
+  .readout { order: 4; margin: 10px 0 14px; }
+  .keys { order: 5; margin: 0; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .lab-strip { display: none; }
+  .try { order: 6; margin-top: 18px; font-size: 15px; }
+  .keys .grp { gap: 8px; }
+  .keys .grp small { order: -1; margin: 0 0 2px; font-size: 11px; }
+  .cap-key { width: 100%; height: 56px; }
+  .cap-key b { font-size: 11px; font-weight: 500; color: var(--paper-2); order: 2; margin-top: 3px; }
+  .cap-key span { font: 700 20px/1 var(--mono); color: var(--paper); margin: 0; }
+  .cap-key.down b, .cap-key.down span { color: var(--wax-ink); }
+  .cap-key.enter { grid-column: 1 / -1; width: 100%; height: 56px; display: flex; gap: 10px; justify-content: center; align-items: center; }
+  .cap-key.enter span { font-size: 17px; }
+  .picks { grid-template-columns: repeat(2, 1fr); }
+  .guides { grid-template-columns: 1fr; }
+  .tree { padding: 24px 20px; }
+  footer nav { margin-left: 0; }
+  .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0 0; z-index: 50; background: var(--rebate); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .tabbar a, .tabbar button { display: grid; justify-items: center; gap: 4px; min-height: 56px; padding: 6px 0; background: none; border: 0; color: var(--paper-2); font: 600 12px/1 var(--sans); text-decoration: none; cursor: pointer; }
+  .tabbar svg { width: 24px; height: 24px; }
+  .tabbar .get { color: var(--wax); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-pan { animation: none; }
+  .frame .pos { animation: none; opacity: 1; }
+  .mark path { stroke-dashoffset: 0 !important; transition: none !important; }
+  .note { opacity: 1; transition: none; }
+  .pause { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grade" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR id="fr" type="gamma" amplitude="1" exponent="1" offset="0"/>
+      <feFuncG id="fg" type="gamma" amplitude="1" exponent="1" offset="0"/>
+      <feFuncB id="fb" type="gamma" amplitude="1" exponent="1" offset="0"/>
+    </feComponentTransfer>
+  </filter>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#top"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="guides.html">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <button class="keyhint" type="button" data-keys aria-label="Keyboard shortcuts">? for keys</button>
+    <a class="btn btn-wax" href="download.html" data-dl><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="sheet" aria-hidden="true"><div class="sheet-pan" id="sheet"></div></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="pitch">
+      <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+      <h1 id="h1">Your whole roll, developed in one sitting.</h1>
+      <p>A lab scanner's workflow for your camera scans. Every frame comes in corrected; a key moves one a step; Enter takes you to the next.</p>
+      <div class="acts">
+        <a class="btn btn-wax" href="download.html" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
+        <a class="link-quiet" href="#lab">See how it works</a>
+      </div>
+      <p class="meta">Free and open source · macOS 13+, Windows 10/11, Linux</p>
+    </div>
+    <button class="pause" type="button" id="pause" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause motion</span></button>
+  </section>
+
+  <section class="band" aria-labelledby="h-compare">
+    <div class="wrap">
+      <div class="compare-head">
+        <h2 id="h-compare">Negative in. Photo out.</h2>
+        <p class="lede">One frame from a roll shot in Rotterdam. On the left, the camera scan of the negative. On the right, the photo Halid made of it. <strong>Drag to compare.</strong></p>
+      </div>
+      <div class="compare" id="compare">
+        <img src="img/p_1123122.jpg" alt="A yellow harbour boat with red fittings in front of Rotterdam's towers, in clear colour." width="1600" height="1067">
+        <img class="neg" src="img/n_1123122.jpg" alt="" width="1600" height="1067">
+        <span class="tag l">Negative</span><span class="tag r">Halid</span>
+        <div class="handle" aria-hidden="true"><span><svg><use href="#i-lr"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Show more of the negative or the photo">
+      </div>
+      <p class="cap"><b>_1123122.RW2</b> camera scan (its preview) &nbsp;becomes&nbsp; <b>_1123122-positive.tif</b> exported by Halid</p>
+    </div>
+  </section>
+
+  <section class="band" id="lab" aria-labelledby="h-lab" style="padding-top:0">
+    <div class="wrap lab">
+      <div class="lab-pic">
+        <div class="lab-frame"><img id="labimg" src="img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" aria-hidden="true">OK</span></div>
+        <div class="readout" aria-live="polite"><span class="state" id="labstate">Frame 1 of 5 · Auto</span><span class="steps" id="labsteps">D0</span></div>
+        <div class="lab-strip" id="labstrip" role="group" aria-label="Frames in this demo"></div>
+      </div>
+      <div class="lab-text">
+        <h2 id="h-lab">Correct it like a lab operator.</h2>
+        <p class="lede">Halid opens every frame already corrected. When one is off, a key moves it one fixed step, the way a lab scanner's keyboard does. <strong>Enter</strong> accepts it and takes you to the next.</p>
+        <div class="keys" id="keys">
+          <div class="grp"><button class="cap-key" data-k="w" aria-label="Density plus (W)"><b>W</b><span>D+</span></button><button class="cap-key" data-k="s" aria-label="Density minus (S)"><b>S</b><span>D−</span></button><small>Density</small></div>
+          <div class="grp"><button class="cap-key" data-k="u" aria-label="Cyan plus (U)"><b>U</b><span>C+</span></button><button class="cap-key" data-k="j" aria-label="Cyan minus (J)"><b>J</b><span>C−</span></button><small>Cyan</small></div>
+          <div class="grp"><button class="cap-key" data-k="i" aria-label="Magenta plus (I)"><b>I</b><span>M+</span></button><button class="cap-key" data-k="k" aria-label="Magenta minus (K)"><b>K</b><span>M−</span></button><small>Magenta</small></div>
+          <div class="grp"><button class="cap-key" data-k="o" aria-label="Yellow plus (O)"><b>O</b><span>Y+</span></button><button class="cap-key" data-k="l" aria-label="Yellow minus (L)"><b>L</b><span>Y−</span></button><small>Yellow</small></div>
+          <button class="cap-key enter" data-k="enter" aria-label="Accept and go to the next frame (Enter)"><b>Enter</b><span>accept</span></button>
+        </div>
+        <p class="try"><span class="t-key">Try it: press the keys or click them.</span><span class="t-touch">Try it: tap the keys. On a computer each one is a single key, W, S, U, J and so on, so your hands never leave the keyboard.</span> This demo runs in your browser on finished photos; in Halid each step works on the negative itself. <kbd>+D</kbd> makes a frame darker, <kbd>+C</kbd> more cyan, like a lab printer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-roll" style="padding-left:0;padding-right:0;padding-top:0">
+    <div class="wrap" style="padding:0 var(--gutter)">
+      <h2 id="h-roll">A roll that looks like one roll.</h2>
+      <p class="lede">Halid samples the film base from the rebate between frames and sets levels for the roll as a whole. Frames shot in the same light come out matching, and you correct the few that need it.</p>
+    </div>
+    <div class="filmstrip" tabindex="0" aria-label="Six frames from one roll shot on the Danish coast">
+      <ol>
+        <li><img src="img/p_1122801.jpg" alt="A wheat field under a wide pale sky." loading="lazy"><span class="ed">1</span><span class="ed r">1A</span></li>
+        <li><img src="img/p_1122803.jpg" alt="Long grass on a cliff above a calm grey sea." loading="lazy"><span class="ed">2</span><span class="ed r">2A</span></li>
+        <li><img src="img/p_1122809.jpg" alt="Dunes and gorse along the coast, sea to the right." loading="lazy"><span class="ed">3</span><span class="ed r">3A</span></li>
+        <li><img src="img/p_1122821.jpg" alt="A curving bay seen from a grassy headland." loading="lazy"><span class="ed">4</span><span class="ed r">4A</span></li>
+        <li><img src="img/p_1122823.jpg" alt="Two wind-bent pine trees in golden grass." loading="lazy"><span class="ed">5</span><span class="ed r">5A</span></li>
+        <li><img src="img/p_1122825.jpg" alt="A single leaning pine on a dune." loading="lazy"><span class="ed">6</span><span class="ed r">6A</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-files" style="padding-top:0">
+    <div class="wrap files">
+      <div class="tree" aria-label="A scan folder on a network drive: the .halid folder sits beside the RAW files">
+        <div>Photos/2026/2026-02-15/</div>
+        <div class="i1">negatives/</div>
+        <div class="i2 hl"><span class="loopwrap">.halid/<svg class="mark" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path style="--len:700" d="M40 34 C 90 6, 230 6, 272 30 C 300 50, 290 82, 250 92 C 190 104, 70 100, 30 80 C 4 64, 14 30, 70 18 C 90 14, 110 12, 130 12"/></svg></span><span class="note">your edits</span></div>
+        <div class="i2">_1123106.RW2</div>
+        <div class="i2">_1123108.RW2</div>
+        <div class="i2">_1123122.RW2</div>
+        <div class="i2">…</div>
+        <div class="i1">_1123122-positive.tif</div>
+      </div>
+      <div>
+        <h2 id="h-files">Your work lives with your scans.</h2>
+        <p class="lede">Corrections, crops and picks are saved in a <strong>.halid</strong> folder beside the RAW files, not in a catalogue on one computer. Keep your scans on a NAS or an external drive, and carry on from any Mac, Windows or Linux computer.</p>
+        <ul class="limits">
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span>Open a roll on one computer at a time.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span>Each computer keeps its own list of rolls. Import the folder once and your work is there.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-picks" style="padding-top:0">
+    <div class="wrap">
+      <div class="compare-head" style="margin-bottom:0">
+        <h2 id="h-picks">Shot on film. Finished in Halid.</h2>
+        <p class="lede">Frames from rolls shot in Denmark, Japan and the Netherlands. <strong>Hover or tap one</strong> to see the negative it came from.</p>
+      </div>
+      <div class="picks" id="picks"></div>
+    </div>
+  </section>
+
+  <section class="band close" id="download" aria-labelledby="h-close" style="padding-top:0">
+    <div class="wrap">
+      <div class="close-grid">
+        <div>
+          <h2 id="h-close">Free. Open source. Yours.</h2>
+          <p class="lede">No subscription, no account, no catalogue to be locked into. Halid sends nothing home unless you say yes to update checks.</p>
+          <div class="acts">
+            <a class="btn btn-wax" href="download.html" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
+            <a class="link-quiet" href="download.html">How to install</a>
+          </div>
+          <p class="others">All systems: <a href="download.html#macos">macOS 13+</a> · <a href="download.html#windows">Windows 10/11</a> · <a href="download.html#linux">Linux x86-64</a></p>
+        </div>
+        <div class="beta"><strong>A public beta, not signed yet.</strong>Apple and Microsoft haven't signed Halid yet, so your computer asks once before opening it. The install guide shows exactly what to click, and why it's safe.</div>
+      </div>
+      <div class="guides" id="guides">
+        <div class="guide"><h3>Get started</h3><ul><li><a href="download.html">Install</a></li><li><a href="guide-first-roll.html">Your first roll</a></li><li><a href="guide-flat-field.html">How to shoot a flat-field</a></li><li><a href="guide-cameras.html">Supported cameras</a></li></ul></div>
+        <div class="guide"><h3>Correct a roll</h3><ul><li><a href="guide-lab-mode.html">Lab mode</a></li><li><a href="guide-edit.html">Edit's sidebar</a></li><li><a href="guide-several-frames.html">Several frames at once</a></li><li><a href="guide-keys.html">Keys</a></li></ul></div>
+        <div class="guide"><h3>Finish and keep</h3><ul><li><a href="guide-export.html">Export</a></li><li><a href="guide-library.html">The library</a></li><li><a href="guide-files.html">Where your files are</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="download.html">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+    <div class="edgeprint" aria-hidden="true">HALID 400 &nbsp; 1 &nbsp; 1A &nbsp; 2 &nbsp; 2A &nbsp; 3 &nbsp; 3A &nbsp; 4 &nbsp; 4A &nbsp; 5 &nbsp; 5A &nbsp; 6 &nbsp; 6A &nbsp; 7 &nbsp; 7A &nbsp; 8 &nbsp; 8A &nbsp; 9 &nbsp; 9A &nbsp; 10 &nbsp; 10A &nbsp; 11 &nbsp; 11A &nbsp; 12 &nbsp; 12A</div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="guides.html"><svg aria-hidden="true"><use href="#i-book"/></svg>Guides</a>
+  <button type="button" class="get" data-sheet><svg aria-hidden="true"><use href="#i-down"/></svg>Get it</button>
+  <a href="guides.html#search"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+  <a href="https://github.com/halid-app/halid"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+
+<dialog id="keysdlg" aria-labelledby="keys-title">
+  <h2 id="keys-title">Keys</h2>
+  <dl>
+    <dt><kbd>?</kbd></dt><dd>This list</dd>
+    <dt><kbd>D</kbd></dt><dd>Download</dd>
+    <dt><kbd>G</kbd></dt><dd>Guides</dd>
+    <dt><kbd>W</kbd> <kbd>S</kbd> …</dt><dd>The lab demo, when it's on screen</dd>
+  </dl>
+  <div class="row"><span>Single-key shortcuts</span><button class="switch" role="switch" aria-checked="true" id="keysw" aria-label="Single-key shortcuts"></button></div>
+  <form method="dialog" style="margin-top:24px"><button class="btn btn-ghost">Close</button></form>
+</dialog>
+
+<dialog id="getdlg" aria-labelledby="get-title">
+  <h2 id="get-title">Get it on your computer</h2>
+  <p style="color:var(--paper-2);margin:0 0 24px">Halid runs on macOS, Windows and Linux, not on phones. Send yourself the link and download it there.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn btn-wax" type="button" id="sharebtn">Share link</button>
+    <form method="dialog"><button class="btn btn-ghost">Not now</button></form>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ids = ['1123108','1122801','1123122','1122884','1122823','1123116','1122852','1122888','1123124','1122809','1122882','1123106','1122825','1122898','1122803','1122821'];
+  const order = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,2,5,9,0,7,12,3,10,14,1,8,4,11,6];
+  const sheet = document.getElementById('sheet');
+  let n = 1;
+  order.forEach((k, i) => {
+    const id = ids[k];
+    const row = Math.floor(i / 6), col = i % 6;
+    const c = document.createElement('div');
+    c.className = 'cell';
+    c.style.setProperty('--i', row + col);
+    c.innerHTML = `<div class="frame"><img class="neg" src="img/hn_${id}.jpg" alt="" decoding="async"><img class="pos" src="img/hp_${id}.jpg" alt="" decoding="async"></div><span class="ed">${n}&nbsp;&nbsp;&nbsp;${n}A</span>`;
+    if (i === 10) {
+      c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:3.2s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%">D+1</span>`;
+    }
+    sheet.appendChild(c);
+    n++;
+  });
+
+  // draw marks when seen
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { threshold: .4 });
+  const watchMarks = root => root.querySelectorAll('.mark').forEach(m => io.observe(m));
+  watchMarks(document);
+
+  // pause
+  const hero = document.querySelector('.hero');
+  const pause = document.getElementById('pause');
+  pause.addEventListener('click', () => {
+    const on = hero.classList.toggle('paused');
+    pause.setAttribute('aria-pressed', on);
+    pause.querySelector('use').setAttribute('href', on ? '#i-play' : '#i-pause');
+    pause.querySelector('span').textContent = on ? 'Play motion' : 'Pause motion';
+  });
+
+  // header border
+  const top = document.getElementById('top');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // OS-aware download
+  const ua = navigator.userAgent;
+  const phone = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua) && innerWidth < 1100);
+  const os = /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : /Linux|X11/i.test(ua) ? 'Linux' : '';
+  document.querySelectorAll('[data-dl-label]').forEach(el => {
+    if (phone) el.textContent = el.closest('.top') ? 'Get it' : 'Get it on your computer';
+    else if (os) el.textContent = el.closest('.top') ? 'Download' : `Download for ${os}`;
+  });
+  const osKey = { macOS: 'macos', Windows: 'windows', Linux: 'linux' }[os];
+  if (osKey && !phone) document.querySelectorAll('[data-get]').forEach(a => a.href = 'download.html?start=' + osKey);
+  const getdlg = document.getElementById('getdlg');
+  const openGet = e => { if (phone) { e.preventDefault(); getdlg.showModal(); } };
+  document.querySelectorAll('[data-get]').forEach(a => a.addEventListener('click', openGet));
+  document.querySelector('[data-sheet]').addEventListener('click', () => getdlg.showModal());
+  const sharebtn = document.getElementById('sharebtn');
+  const url = location.origin + location.pathname + '#download';
+  if (!navigator.share) sharebtn.textContent = 'Copy link';
+  sharebtn.addEventListener('click', async () => {
+    if (navigator.share) { try { await navigator.share({ title: 'Halid', url }); } catch {} }
+    else { await navigator.clipboard.writeText(url); sharebtn.textContent = 'Copied'; }
+  });
+
+  // compare
+  const cmp = document.getElementById('compare');
+  const range = cmp.querySelector('input');
+  range.addEventListener('input', () => cmp.style.setProperty('--x', range.value + '%'));
+
+  // lab demo
+  const frames = [
+    { id: '1123106', alt: 'A shop window with a red post box, Alice in Wonderland figures behind the glass.' },
+    { id: '1123108', alt: 'The front of a red Mini parked on brick paving.' },
+    { id: '1123116', alt: 'A red 2CV parked on a quiet street.' },
+    { id: '1122882', alt: 'A red shrine front with white paper lanterns.' },
+    { id: '1123124', alt: 'An old steel crane against a blue sky with clouds.' },
+  ];
+  const strip = document.getElementById('labstrip');
+  const img = document.getElementById('labimg');
+  const st = document.getElementById('labstate'), sp = document.getElementById('labsteps'), stamp = document.getElementById('stamp');
+  let cur = 0; let steps = { d: 0, c: 0, m: 0, y: 0 };
+  const accepted = new Set();
+  frames.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<img src="img/p_${f.id}.jpg" alt="Frame ${i + 1}" loading="lazy"><span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span>`;
+    b.addEventListener('click', () => go(i));
+    strip.appendChild(b);
+  });
+  const fmt = () => {
+    const parts = [['D', steps.d], ['C', steps.c], ['M', steps.m], ['Y', steps.y]].filter(p => p[1]).map(([k, v]) => k + (v > 0 ? '+' : '−') + Math.abs(v));
+    return parts.length ? parts.join(' ') : 'D0';
+  };
+  const grade = () => {
+    const d = Math.pow(1.13, steps.d);
+    document.getElementById('fr').setAttribute('exponent', (d * Math.pow(1.09, steps.c)).toFixed(3));
+    document.getElementById('fg').setAttribute('exponent', (d * Math.pow(1.09, steps.m)).toFixed(3));
+    document.getElementById('fb').setAttribute('exponent', (d * Math.pow(1.09, steps.y)).toFixed(3));
+    const any = steps.d || steps.c || steps.m || steps.y;
+    st.textContent = `Frame ${cur + 1} of ${frames.length} · ` + (accepted.has(cur) ? 'Accepted' : any ? 'Corrected' : 'Auto');
+    sp.textContent = fmt();
+  };
+  function go(i) {
+    cur = (i + frames.length) % frames.length;
+    steps = { d: 0, c: 0, m: 0, y: 0 };
+    img.style.opacity = 0;
+    setTimeout(() => { img.src = `img/p_${frames[cur].id}.jpg`; img.alt = frames[cur].alt; img.style.opacity = 1; }, 180);
+    [...strip.children].forEach((b, j) => { b.setAttribute('aria-current', j === cur); b.classList.toggle('accepted', accepted.has(j)); });
+    grade();
+  }
+  const map = { w: ['d', 1], s: ['d', -1], u: ['c', 1], j: ['c', -1], i: ['m', 1], k: ['m', -1], o: ['y', 1], l: ['y', -1] };
+  const press = (k, big) => {
+    const cap = document.querySelector(`.cap-key[data-k="${k}"]`);
+    if (cap) { cap.classList.add('down'); setTimeout(() => cap.classList.remove('down'), 140); }
+    if (k === 'enter') {
+      accepted.add(cur);
+      stamp.classList.add('on');
+      [...strip.children][cur].classList.add('accepted');
+      grade();
+      setTimeout(() => { stamp.classList.remove('on'); go(cur + 1); }, 650);
+      return;
+    }
+    const [ch, v] = map[k];
+    steps[ch] = Math.max(-12, Math.min(12, steps[ch] + v * (big ? 4 : 1)));
+    accepted.delete(cur);
+    grade();
+  };
+  document.getElementById('keys').addEventListener('click', e => { const b = e.target.closest('.cap-key'); if (b) press(b.dataset.k, e.shiftKey); });
+  go(0);
+
+  // picks
+  const picks = [
+    ['1122884', 'The Enoshima lighthouse tower above rooftops at golden hour.', 'loop'],
+    ['1123047', 'A green public phone at night, lit by a sign.', 'tall'],
+    ['1122852', 'Golden grass under a blue sky.', ''],
+    ['1122888', 'A bay at dusk seen from a hill.', 'note'],
+    ['1123124', 'An old steel crane against a blue sky.', ''],
+    ['1122898', 'A narrow street at night with a red light.', ''],
+    ['1123116', 'A red 2CV on a quiet street.', 'corners'],
+  ];
+  const pk = document.getElementById('picks');
+  picks.forEach(([id, alt, kind]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pick' + (kind === 'tall' ? ' tall' : '');
+    b.setAttribute('aria-label', alt + ' Show the negative.');
+    let mark = '';
+    if (kind === 'loop') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:900" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg>`;
+    if (kind === 'corners') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:500" d="M30 70 L30 28 L78 28 M222 172 L270 172 L270 128"/></svg>`;
+    if (kind === 'note') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:300" d="M60 186 C 120 178, 200 180, 250 186"/></svg><span class="note" style="right:2%;top:-24%">D+1 C−1</span>`;
+    b.innerHTML = `<div class="frame" style="position:absolute;inset:0"><img src="img/p_${id}.jpg" alt="" loading="lazy"><img class="n" src="img/n_${id}.jpg" alt="" loading="lazy"></div>${mark}`;
+    b.addEventListener('click', () => b.classList.toggle('flip'));
+    pk.appendChild(b);
+  });
+  watchMarks(pk);
+  
+
+  // site keys
+  const dlg = document.getElementById('keysdlg'), sw = document.getElementById('keysw');
+  let keysOn = localStorage.getItem('halid-keys') !== 'off';
+  sw.setAttribute('aria-checked', keysOn);
+  sw.addEventListener('click', () => { keysOn = !keysOn; sw.setAttribute('aria-checked', keysOn); localStorage.setItem('halid-keys', keysOn ? 'on' : 'off'); });
+  document.querySelectorAll('[data-keys]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  const labSec = document.getElementById('lab');
+  let labVisible = false;
+  new IntersectionObserver(([e]) => labVisible = e.isIntersecting, { threshold: .35 }).observe(labSec);
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    if (!keysOn) return;
+    const k = e.key.toLowerCase();
+    if (labVisible && (k in map || k === 'enter') && !(k === 'enter' && e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); return; }
+    if (e.key === '?') { e.preventDefault(); dlg.showModal(); }
+    else if (k === 'd') { location.href = 'download.html'; }
+    else if (k === 'g') { location.href = 'guides.html'; }
+  });
+})();
+</script>
+</body>
+</html>

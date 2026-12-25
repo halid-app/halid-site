@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab mode · Halid</title>
+<meta name="description" content="Lab mode is how Halid works through a roll, the way an operator works a lab scanner: every frame starts auto-corrected, you correct the ones that are off i">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top scrolled">
+  <a class="brand" href="index.html"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="btn btn-wax" href="download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<nav class="side" aria-label="Guides">
+<details open><summary>All guides</summary>
+<h2>Get started</h2><ul><li><a href="guide-first-roll.html">Your first roll</a></li><li><a href="guide-flat-field.html">How to shoot a flat-field</a></li><li><a href="guide-cameras.html">Supported cameras</a></li></ul>
+<h2>Correct a roll</h2><ul><li><a href="guide-lab-mode.html" aria-current="page">Lab mode</a></li><li><a href="guide-edit.html">Edit's sidebar</a></li><li><a href="guide-several-frames.html">Several frames at once</a></li><li><a href="guide-keys.html">Keys</a></li></ul>
+<h2>Finish and keep</h2><ul><li><a href="guide-export.html">Export</a></li><li><a href="guide-library.html">The library</a></li><li><a href="guide-files.html">Where your files are</a></li></ul>
+</details></nav><script>if (matchMedia('(max-width: 760px)').matches) document.querySelector('.side details').open = false;</script>
+<article>
+  <h1>Lab mode</h1>
+  <aside class="newto"><strong>New to Halid?</strong> It turns camera scans of film negatives into photos, a whole roll at a time. Start with <a href="guide-first-roll.html">Your first roll</a>, or <a href="download.html">download it</a>.</aside>
+  <div class="prose"><p>Lab mode is how Halid works through a roll, the way an operator works a lab scanner: every frame starts auto-corrected, you correct the ones that are off in fixed steps, accept, and move on. It has two views of the open scan, and <kbd>Z</kbd> switches between them.</p>
+<ul><li><strong>Review</strong> shows the roll as film strips, cut as you would cut the negatives for a sleeve. You go through the roll here: accept, skip, and move. Review doesn't change a frame: a key that would says to press <kbd>Z</kbd>.</li><li><strong>Edit</strong> shows the active frame as large as the window allows, with a sidebar. Every change to a frame is made here: its corrections, carrying steps over, pasting, and undo.</li></ul>
+<p>The active frame is marked on the film's edge, beside its frame number. The header shows the roll and how many frames are accepted.</p>
+<h2 id="review">Review</h2>
+<ul><li><kbd>←</kbd> <kbd>→</kbd> (or <kbd>h</kbd> <kbd>l</kbd>) move by frame. <kbd>↑</kbd> <kbd>↓</kbd> (or <kbd>k</kbd> <kbd>j</kbd>) move by strip.</li><li><kbd>V</kbd> cycles the layouts: <strong>Overview</strong> (every strip), <strong>Strip</strong> (a few frames, large) and <strong>Single</strong> (one frame).</li><li><kbd>Enter</kbd> accepts the active frame, and it stays in view. <kbd>Space</kbd> toggles it between accepted and open. <kbd>Shift+Enter</kbd> accepts the whole strip and moves to the next.</li><li><kbd>X</kbd> skips a frame (a blank, fogged leader, a duplicate) and unskips it. Skipped frames stay out of the export and out of the roll's levels. Halid skips blank frames and fogged leader itself: their badge reads BLANK or LEADER, and <kbd>X</kbd> brings one back.</li><li>Each frame's caption shows its state (<em>Auto</em>, <em>Corrected</em>, <em>Accepted</em> or <em>Skipped</em>), its exposure, and its corrections, such as <code>D+2 M−1</code>.</li><li>The bar at the bottom has the active frame's histogram and an exposure verdict ("Looks bright · +0.8 EV"), and a mini strip of the whole roll.</li></ul>
+<h2 id="edit-and-the-lab-steps">Edit and the Lab steps</h2>
+<p>Press <kbd>Z</kbd> on a frame that's off. The correction keys, in the default <strong>Letters</strong> preset:</p>
+<div class="tablewrap"><table><thead><tr><th></th><th>Density</th><th>Contrast</th><th>Saturation</th><th></th><th>Cyan</th><th>Magenta</th><th>Yellow</th></tr></thead><tbody><tr><th scope="row"><strong>+</strong></th><td><kbd>W</kbd></td><td><kbd>E</kbd></td><td><kbd>R</kbd></td><td></td><td><kbd>U</kbd></td><td><kbd>I</kbd></td><td><kbd>O</kbd></td></tr><tr><th scope="row"><strong>−</strong></th><td><kbd>S</kbd></td><td><kbd>D</kbd></td><td><kbd>F</kbd></td><td></td><td><kbd>J</kbd></td><td><kbd>K</kbd></td><td><kbd>L</kbd></td></tr></tbody></table></div>
+<ul><li>Each press is one step from the auto result; hold <code>Shift</code> for four. Holding a key repeats it.</li><li><strong>Step 0 is always "as auto-corrected"</strong>, so the readout shows exactly what you changed on that frame.</li><li>The steps work like a lab printer's: <code>+D</code> makes the frame <strong>darker</strong>, <code>+C</code> <strong>more cyan</strong>, and so on. Preferences can turn density, or the colours, the other way round.</li><li>A density step moves mid-grey by the same amount on every frame, whatever is in it, and never shifts the colour.</li><li>On B&amp;W rolls only density and contrast apply.</li><li><strong>Pick neutral…</strong> (in the Lab tab) sets the colour steps from a patch that should be grey: draw a box over it and press <kbd>Enter</kbd>.</li><li><kbd>Enter</kbd> accepts the frame and goes on to the next; <kbd>X</kbd> skips it and goes on too.</li><li><kbd>Backspace</kbd> takes the frame's steps back to 0, and <kbd>Ctrl+Backspace</kbd> every correction of its own but the geometry.</li><li><kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd> undo and redo, frame by frame: each frame has its own history. A strip you accepted in Review is undone here too, from any of its frames.</li></ul>
+<p>Changing a frame you'd accepted opens it again (<em>Corrected</em>), so <em>Accepted</em> always means you signed off on exactly what's there. A change to the whole roll, such as the film type or the base, renders every frame again and leaves their states alone.</p>
+<h2 id="carrying-steps-over">Carrying steps over</h2>
+<p>Runs of the same scene or light usually need the same correction. In Edit:</p>
+<ul><li><kbd>=</kbd> gives the active frame the <strong>previous</strong> frame's steps.</li><li><kbd>Ctrl+Shift+Enter</kbd> gives the active frame's steps to <strong>every other frame that isn't accepted or skipped yet</strong>, before it or after.</li><li>Copy and paste, and selecting several frames, are in <a href="guide-several-frames.html">Several frames at once</a>.</li></ul>
+<h2 id="seeing-it-right">Seeing it right</h2>
+<ul><li>Hold <kbd>\</kbd> to see <strong>before</strong>: the auto result, or the plain inversion (Preferences chooses which).</li><li><kbd>B</kbd> cycles the <strong>surround</strong>, the background behind the photos: black, dark grey or mid grey. Black makes photos look lighter and flatter than they will print.</li><li>In Edit, <kbd>P</kbd> shows <strong>clipping</strong>: dots where shadows turn pure black, stripes where highlights turn pure white.</li></ul>
+<p>Next: <a href="guide-edit.html">Edit's sidebar</a>, or straight to <a href="guide-export.html">export</a>.</p></div>
+  <nav class="pn" aria-label="Previous and next guide">
+    <a class="pn-prev" href="guide-cameras.html"><span><svg aria-hidden="true"><use href="#i-left"/></svg>Previous</span>Supported cameras</a>
+    <a class="pn-next" href="guide-edit.html"><span>Next<svg aria-hidden="true"><use href="#i-right"/></svg></span>Edit's sidebar</a>
+  </nav>
+</article>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul><li><a href="#review">Review</a></li><li><a href="#edit-and-the-lab-steps">Edit and the Lab steps</a></li><li><a href="#carrying-steps-over">Carrying steps over</a></li><li><a href="#seeing-it-right">Seeing it right</a></li></ul></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="download.html">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="guides.html" aria-current="page"><svg aria-hidden="true"><use href="#i-book"/></svg>Guides</a>
+  <a href="download.html" class="get"><svg aria-hidden="true"><use href="#i-down"/></svg>Get it</a>
+  <a href="guides.html#search"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+  <a href="https://github.com/halid-app/halid"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+</body>
+</html>

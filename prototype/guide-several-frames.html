@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Several frames at once · Halid</title>
+<meta name="description" content="Ctrl+C copies the active frame's settings, in Review or Edit, and Ctrl+V pastes them on the active frame, in Edit: the Lab steps, the levels, and the strai">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top scrolled">
+  <a class="brand" href="index.html"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
+  <nav aria-label="Main">
+    <a href="guides.html" aria-current="page">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="btn btn-wax" href="download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<nav class="side" aria-label="Guides">
+<details open><summary>All guides</summary>
+<h2>Get started</h2><ul><li><a href="guide-first-roll.html">Your first roll</a></li><li><a href="guide-flat-field.html">How to shoot a flat-field</a></li><li><a href="guide-cameras.html">Supported cameras</a></li></ul>
+<h2>Correct a roll</h2><ul><li><a href="guide-lab-mode.html">Lab mode</a></li><li><a href="guide-edit.html">Edit's sidebar</a></li><li><a href="guide-several-frames.html" aria-current="page">Several frames at once</a></li><li><a href="guide-keys.html">Keys</a></li></ul>
+<h2>Finish and keep</h2><ul><li><a href="guide-export.html">Export</a></li><li><a href="guide-library.html">The library</a></li><li><a href="guide-files.html">Where your files are</a></li></ul>
+</details></nav><script>if (matchMedia('(max-width: 760px)').matches) document.querySelector('.side details').open = false;</script>
+<article>
+  <h1>Several frames at once</h1>
+  <aside class="newto"><strong>New to Halid?</strong> It turns camera scans of film negatives into photos, a whole roll at a time. Start with <a href="guide-first-roll.html">Your first roll</a>, or <a href="download.html">download it</a>.</aside>
+  <div class="prose"><h2 id="copy-and-paste">Copy and paste</h2>
+<p><kbd>Ctrl+C</kbd> copies the active frame's settings, in Review or Edit, and <kbd>Ctrl+V</kbd> pastes them on the active frame, in Edit: the Lab steps, the levels, and the straighten, rotation and flip. The crop and the frame's corners never go: each frame sits in its own place on the film. <kbd>Ctrl+Shift+V</kbd> chooses what goes (<kbd>1</kbd>–<kbd>3</kbd> toggle the groups), and the next <kbd>Ctrl+V</kbd> remembers it.</p>
+<h2 id="selecting-frames">Selecting frames</h2>
+<p>In Review, <kbd>Shift+←</kbd> <kbd>→</kbd> extend the selection from the active frame by a frame, <kbd>Shift+↑</kbd> <kbd>↓</kbd> by a strip, and <code>Shift+Home</code> <code>End</code> to the roll's first or last frame. The selected frames are underlined on the film's edge, and the bar says how many. A move without <code>Shift</code>, or <kbd>Esc</kbd>, leaves one frame selected.</p>
+<p>With several selected, <strong>Export</strong> offers <em>These N frames</em>. Press <kbd>Z</kbd>, and Edit keeps the selection: its frame panel says how many. There:</p>
+<ul><li>a <strong>paste</strong> goes to every one of them;</li><li><strong>Sync selection</strong> (in the command palette, <kbd>Ctrl+K</kbd>) gives them the active frame's settings, as a paste would, leaving what you copied alone;</li><li>the <strong>Frame</strong> tab offers <em>Crop and rotation to: The N selected</em>, or to every frame. The crop lands on each frame's own picture, and each frame keeps its own corners.</li></ul>
+<p>Each of these is one change: <kbd>Ctrl+Z</kbd>, on any of those frames, takes it back from all of them.</p>
+<h2 id="recipes">Recipes</h2>
+<p>Some corrections belong to your rig, not to a frame: a light that runs a little magenta, a stock you always print a little darker. A <strong>recipe</strong> keeps such a correction, as Lab steps, and carries it from roll to roll.</p>
+<ul><li><strong>Make one</strong> from a frame: correct it, then <em>Save as recipe…</em> in the Lab tab, or <em>Save steps as a recipe…</em> in the command palette. Name it, and press <kbd>Enter</kbd>.</li><li><strong>Use it</strong> on a roll: choose it at import, or on the roll page, under <em>Conversion · Recipe</em>. At import, the recipe you last used with that stock is chosen for you.</li><li><strong>It sits under every frame's own steps.</strong> A roll with a recipe starts there, and every frame still reads step 0, so the readout still shows only what you changed on that frame. The header names the recipe.</li><li><strong>A roll keeps its own copy.</strong> Changing or deleting the recipe later doesn't change a roll that used it. To give a roll the recipe's new steps, choose it again on the roll page.</li><li><strong>Recipes</strong> (in the command palette) lists them: <kbd>Enter</kbd> edits a name, <kbd>T</kbd> gives the chosen one the frame on show's steps, and <kbd>Backspace</kbd>, pressed twice, deletes it.</li></ul>
+<p>On B&amp;W rolls only a recipe's density and contrast apply.</p></div>
+  <nav class="pn" aria-label="Previous and next guide">
+    <a class="pn-prev" href="guide-edit.html"><span><svg aria-hidden="true"><use href="#i-left"/></svg>Previous</span>Edit's sidebar</a>
+    <a class="pn-next" href="guide-keys.html"><span>Next<svg aria-hidden="true"><use href="#i-right"/></svg></span>Keys</a>
+  </nav>
+</article>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ul><li><a href="#copy-and-paste">Copy and paste</a></li><li><a href="#selecting-frames">Selecting frames</a></li><li><a href="#recipes">Recipes</a></li></ul></nav>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="guides.html">Guides</a><a href="download.html">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Main">
+  <a href="guides.html" aria-current="page"><svg aria-hidden="true"><use href="#i-book"/></svg>Guides</a>
+  <a href="download.html" class="get"><svg aria-hidden="true"><use href="#i-down"/></svg>Get it</a>
+  <a href="guides.html#search"><svg aria-hidden="true"><use href="#i-search"/></svg>Search</a>
+  <a href="https://github.com/halid-app/halid"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+</nav>
+</body>
+</html>

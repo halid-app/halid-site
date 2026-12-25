@@ -1,0 +1,41 @@
+---
+import '../styles/tokens.css';
+import '../styles/page.css';
+import Logo from '../components/Logo.astro';
+import TabBar from '../components/TabBar.astro';
+interface Props { title: string; description: string; current?: 'download' }
+const { title, description, current } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title} · Halid</title>
+<meta name="description" content={description}>
+<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}>
+<meta property="og:title" content={`${title} · Halid`}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={new URL('/img/p_1123122.jpg', Astro.site).href}>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/"><Logo />Halid</a>
+  <nav aria-label="Main">
+    <a href="/guides/">Guides</a>
+    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="btn btn-wax" href="/download/" aria-current={current === 'download' ? 'page' : undefined}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+  </nav>
+</header>
+<main id="main"><slot /></main>
+<footer>
+  <div class="wrap">
+    <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
+    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+  </div>
+</footer>
+<TabBar />
+</body>
+</html>

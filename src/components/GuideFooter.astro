@@ -1,0 +1,12 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import TabBar from './TabBar.astro';
+---
+<Default />
+<TabBar guides />
+<script>
+  document.querySelector('[data-tab-menu]')?.addEventListener('click', () => (document.querySelector('.sl-menu-button') as HTMLElement | null)?.click());
+  const openSearch = () => (document.querySelector('site-search button[data-open-modal]') as HTMLElement | null)?.click();
+  document.querySelector('[data-tab-search]')?.addEventListener('click', openSearch);
+  if (new URLSearchParams(location.search).has('search')) setTimeout(openSearch, 50);
+</script>

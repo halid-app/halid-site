@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import release from '../data/release.json';
+
+const MB = (b: number) => `${Math.round(b / 1e6)} MB`;
+const find = (re: RegExp) => {
+  const a = release.assets.find(x => re.test(x.name));
+  if (!a) throw new Error(`release ${release.tag} has no file matching ${re}`);
+  return a;
+};
+const sums = find(/^SHA256SUMS\.txt$/);
+const systems = [
+  { key: 'macos', label: 'macOS', need: 'macOS 13 or later, Apple silicon and Intel', file: find(/\.dmg$/) },
+  { key: 'windows', label: 'Windows', need: 'Windows 10 and 11, 64-bit', file: find(/x64-setup\.exe$/) },
+  { key: 'linux', label: 'Linux', need: 'x86-64 with WebKitGTK 4.1', file: find(/\.AppImage$/), alt: find(/\.deb$/) },
+];
+---
+<Base title="Download" description="Download Halid for macOS, Windows or Linux, and how to open it the first time." current="download">
+<div class="dl">
+  <h1>Download Halid</h1>
+  <p class="lede">Version {release.version}, a public beta. Free and open source, with no account and no subscription.</p>
+  <p class="started" id="started" hidden role="status">Your download has started. Here's how to open it the first time.</p>
+  <div class="onphone" id="onphone" hidden><p>Halid runs on macOS, Windows and Linux, not on phones. Send yourself this page and download it on your computer.</p><button class="btn btn-wax" type="button" id="share">Share link</button></div>
+  <div class="os-grid">
+    {systems.map(s => (
+      <section class="os" id={s.key} data-os={s.key}>
+        <h2>{s.label}</h2>
+        <p class="need">{s.need}</p>
+        <a class="btn btn-wax" href={s.file.url} data-file><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for {s.label}</a>
+        <p class="file">{s.file.name} · {MB(s.file.size)}{s.alt && <><br />or <a href={s.alt.url}>.deb package, {MB(s.alt.size)}</a></>}</p>
+        {s.key === 'macos' && <>
+          <ol class="steps">
+            <li>Open the downloaded <b>.dmg</b> and drag <b>Halid</b> to <b>Applications</b>.</li>
+            <li>Open Halid. macOS says it can't check it, because Halid isn't in Apple's paid signing programme yet.</li>
+            <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>.</li>
+            <li>From then on, Halid opens like any other app.</li>
+          </ol>
+          <details class="alt"><summary>Prefer Terminal? One line, no warning</summary><p>This downloads Halid, checks it's the real thing, and puts it in Applications.</p><pre><code>curl -fsSL https://raw.githubusercontent.com/halid-app/halid/main/install.sh | bash</code></pre></details>
+        </>}
+        {s.key === 'windows' && <ol class="steps">
+          <li>Run the downloaded installer.</li>
+          <li>SmartScreen warns about it, because the installer isn't signed during the beta. Choose <b>More info</b>.</li>
+          <li>Choose <b>Run anyway</b> and follow the installer.</li>
+          <li>From then on, Halid opens like any other app.</li>
+        </ol>}
+        {s.key === 'linux' && <ol class="steps">
+          <li>Make the AppImage executable: right-click it, <b>Properties</b>, <b>Allow executing as a program</b>.</li>
+          <li>Open it. Or install the .deb with your package manager instead.</li>
+          <li>Either needs <b>WebKitGTK 4.1</b>, which most current distributions have.</li>
+        </ol>}
+      </section>
+    ))}
+  </div>
+  <div class="trust">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.2 8.2 7.5 9 4.3-.8 7.5-4.6 7.5-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p><strong>Why the extra click?</strong> Apple and Microsoft charge for their signing programmes, and Halid isn't in them yet. Every file here is built in the open from Halid's source code; you can check a download against <a href={sums.url}>its checksum</a>. Halid can tell you when there's a new version: it asks the first time you open it.</p>
+  </div>
+</div>
+<script is:inline>
+(() => {
+  const ua = navigator.userAgent;
+  const os = /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : /Linux|X11/i.test(ua) ? 'linux' : '';
+  const grid = document.querySelector('.os-grid');
+  const phone = /Android|iPhone|iPad|iPod/i.test(ua);
+  if (phone) {
+    document.getElementById('onphone').hidden = false;
+    const b = document.getElementById('share'), url = location.origin + location.pathname;
+    if (!navigator.share) b.textContent = 'Copy link';
+    b.addEventListener('click', async () => { if (navigator.share) { try { await navigator.share({ title: 'Halid', url }); } catch {} } else { await navigator.clipboard.writeText(url); b.textContent = 'Copied'; } });
+  }
+  const want = new URLSearchParams(location.search).get('start');
+  const first = want && document.getElementById(want) ? want : (phone ? '' : os);
+  if (first) { const el = document.getElementById(first); grid.prepend(el); el.classList.add('mine'); }
+  if (want && document.getElementById(want)) {
+    document.getElementById('started').hidden = false;
+    setTimeout(() => { location.href = document.querySelector('#' + want + ' [data-file]').href; }, 400);
+  }
+})();
+</script>
+</Base>
