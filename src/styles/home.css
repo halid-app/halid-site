@@ -199,13 +199,14 @@ dialog .row { display: flex; justify-content: space-between; align-items: center
   .pitch h1 { font-size: clamp(40px, 11vw, 52px); }
   .pitch p { font-size: 17px; margin-bottom: 22px; }
   .pitch .meta { font-size: 12px; }
-  .pause { bottom: 24px; right: 12px; min-height: 40px; }
+  .pause { bottom: calc(84px + env(safe-area-inset-bottom)); right: 12px; min-height: 44px; z-index: 3; }
   .compare-head, .lab, .files, .close-grid { grid-template-columns: 1fr; gap: 28px; }
   .lab { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .lab-pic, .lab-text { display: contents; }
   .lab-text h2 { order: 1; }
   .lab-text .lede { order: 2; margin-bottom: 28px; }
   .lab-frame { order: 3; position: sticky; top: 64px; z-index: 2; }
+  @media (max-height: 600px) { .lab-frame { position: static; } }
   .readout { order: 4; margin: 10px 0 14px; }
   .keys { order: 5; margin: 0; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .lab-strip { display: none; }

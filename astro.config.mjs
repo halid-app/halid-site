@@ -2,8 +2,14 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { GUIDES } from './scripts/guides.mjs';
 
+function siteUrl() {
+  if (process.env.SITE_URL) return process.env.SITE_URL;
+  if (process.argv.includes('build')) throw new Error('Set SITE_URL to the site\'s address, e.g. SITE_URL=https://example.org');
+  return 'http://localhost:4321';
+}
+
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://halid.example',
+  site: siteUrl(),
   trailingSlash: 'always',
   integrations: [
     starlight({
@@ -12,7 +18,7 @@ export default defineConfig({
       logo: { src: './src/assets/logo.svg', alt: '' },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/tokens.css', './src/styles/starlight.css'],
-      sidebar: GUIDES.map(([label, slugs]) => ({ label, items: slugs.map(s => `guides/${s}`) })),
+      sidebar: GUIDES.map(([label, slugs], i) => ({ label, items: [...(i === 0 ? [{ label: 'Install', link: '/download/' }] : []), ...slugs.map(s => `guides/${s}`)] })),
       components: {
         SocialIcons: './src/components/HeaderLinks.astro',
         ThemeSelect: './src/components/Empty.astro',

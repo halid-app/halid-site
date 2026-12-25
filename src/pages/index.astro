@@ -37,10 +37,10 @@ import TabBar from '../components/TabBar.astro';
 
 <header class="top" id="top">
   <a class="brand" href="#top"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
-  <nav aria-label="Main">
+  <nav aria-label="Site">
     <a href="/guides/">Guides</a>
     <a href="https://github.com/halid-app/halid">GitHub</a>
-    <button class="keyhint" type="button" data-keys aria-label="Keyboard shortcuts">? for keys</button>
+    <button class="keyhint" type="button" data-keys aria-label="? for keys: keyboard shortcuts">? for keys</button>
     <a class="btn btn-wax" href="/download/" data-dl><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
   </nav>
 </header>
@@ -52,7 +52,7 @@ import TabBar from '../components/TabBar.astro';
     <div class="pitch">
       <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
       <h1 id="h1">Your whole roll, developed in one sitting.</h1>
-      <p>A lab scanner's workflow for your camera scans. Every frame comes in corrected; a key moves one a step; Enter takes you to the next.</p>
+      <p>A lab scanner's workflow for your camera scans. Every frame comes in corrected; a key moves it one step; Enter takes you to the next.</p>
       <div class="acts">
         <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
         <a class="link-quiet" href="#lab">See how it works</a>
@@ -69,7 +69,7 @@ import TabBar from '../components/TabBar.astro';
         <p class="lede">One frame from a roll shot in Rotterdam. On the left, the camera scan of the negative. On the right, the photo Halid made of it. <strong>Drag to compare.</strong></p>
       </div>
       <div class="compare" id="compare">
-        <img src="/img/p_1123122.jpg" alt="A yellow harbour boat with red fittings in front of Rotterdam's towers, in clear colour." width="1600" height="1067">
+        <img loading="lazy" src="/img/p_1123122.jpg" alt="A yellow harbour boat with red fittings in front of Rotterdam's towers, in clear colour." width="1600" height="1067">
         <img class="neg" src="/img/n_1123122.jpg" alt="" width="1600" height="1067">
         <span class="tag l">Negative</span><span class="tag r">Halid</span>
         <div class="handle" aria-hidden="true"><span><svg><use href="#i-lr"/></svg></span></div>
@@ -82,7 +82,7 @@ import TabBar from '../components/TabBar.astro';
   <section class="band" id="lab" aria-labelledby="h-lab" style="padding-top:0">
     <div class="wrap lab">
       <div class="lab-pic">
-        <div class="lab-frame"><img id="labimg" src="/img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" aria-hidden="true">OK</span></div>
+        <div class="lab-frame"><img id="labimg" loading="lazy" src="/img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" aria-hidden="true">OK</span></div>
         <div class="readout" aria-live="polite"><span class="state" id="labstate">Frame 1 of 5 · Auto</span><span class="steps" id="labsteps">D0</span></div>
         <div class="lab-strip" id="labstrip" role="group" aria-label="Frames in this demo"></div>
       </div>
@@ -260,11 +260,11 @@ import TabBar from '../components/TabBar.astro';
   document.querySelectorAll('[data-get]').forEach(a => a.addEventListener('click', openGet));
   document.querySelector('[data-sheet]')?.addEventListener('click', () => getdlg.showModal());
   const sharebtn = document.getElementById('sharebtn');
-  const url = location.origin + location.pathname + '#download';
+  const url = location.origin + '/download/';
   if (!navigator.share) sharebtn.textContent = 'Copy link';
   sharebtn.addEventListener('click', async () => {
     if (navigator.share) { try { await navigator.share({ title: 'Halid', url }); } catch {} }
-    else { await navigator.clipboard.writeText(url); sharebtn.textContent = 'Copied'; }
+    else { try { await navigator.clipboard.writeText(url); sharebtn.textContent = 'Copied'; } catch { sharebtn.textContent = url; } }
   });
 
   // compare
@@ -354,7 +354,8 @@ import TabBar from '../components/TabBar.astro';
     if (kind === 'corners') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:500" d="M30 70 L30 28 L78 28 M222 172 L270 172 L270 128"/></svg>`;
     if (kind === 'note') mark = `<svg class="mark" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path style="--len:300" d="M60 186 C 120 178, 200 180, 250 186"/></svg><span class="note" style="right:2%;top:-24%">D+1 C−1</span>`;
     b.innerHTML = `<div class="frame" style="position:absolute;inset:0"><img src="/img/p_${id}.jpg" alt="" loading="lazy"><img class="n" src="/img/n_${id}.jpg" alt="" loading="lazy"></div>${mark}`;
-    b.addEventListener('click', () => b.classList.toggle('flip'));
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.classList.toggle('flip'))));
     pk.appendChild(b);
   });
   watchMarks(pk);
@@ -374,6 +375,7 @@ import TabBar from '../components/TabBar.astro';
     if (e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
     if (!keysOn) return;
     const k = e.key.toLowerCase();
+    if (labVisible && /^[a-z]$/.test(k) && !(k in map)) return;
     if (labVisible && (k in map || k === 'enter') && !(k === 'enter' && e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); return; }
     if (e.key === '?') { e.preventDefault(); dlg.showModal(); }
     else if (k === 'd') { location.href = '/download/'; }

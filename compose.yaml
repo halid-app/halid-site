@@ -5,7 +5,7 @@ services:
       additional_contexts:
         halid: ../halid
       args:
-        SITE_URL: ${SITE_URL:-https://halid.example}
+        SITE_URL: ${SITE_URL:-http://localhost:8080}
     image: halid-site
     read_only: true
     cap_drop: [ALL]

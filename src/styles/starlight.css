@@ -75,3 +75,6 @@ h1#_top { font-weight: 850; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 
   .sl-menu-button:not(:has(~ :popover-open)) { display: none !important; }
   .sl-menu-button { background: var(--rebate-3) !important; color: var(--paper) !important; }
 }
+
+.sidebar-content a.btn-wax, .sidebar-content a.btn-wax:hover { color: var(--wax-ink); background: var(--wax); border-radius: 999px; }
+.sidebar-content a.btn-wax:hover { background: #ffb24f; }

@@ -67,3 +67,6 @@ footer nav { display: flex; gap: 24px; margin-left: auto; }
 .onphone[hidden] { display: none; }
 .onphone { margin-top: 28px; background: var(--rebate-2); border-radius: 8px; padding: 22px; }
 .onphone p { margin: 0 0 16px; color: var(--paper-2); }
+
+.next { margin: 32px 0 0; font-size: 18px; color: var(--paper); }
+.next a, .started a { color: inherit; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 4px; }

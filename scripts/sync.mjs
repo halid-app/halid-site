@@ -22,6 +22,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const firstLines = {};
 for (const n of names) {
+  if (!fs.existsSync(source(n))) throw new Error(`guide "${n}" is listed in scripts/guides.mjs but ${source(n)} doesn't exist: update the list`);
   const md = fs.readFileSync(source(n), 'utf8');
   const title = md.match(/^# (.+)$/m)[1];
   let body = md.replace(/^# .+\n+/m, '');
@@ -37,9 +38,12 @@ fs.writeFileSync(path.join(out, 'index.mdx'), `---\ntitle: Guides\ndescription: 
 // The latest release, so the download links name its files.
 const relFile = path.join(root, 'src/data/release.json');
 try {
-  const res = await fetch('https://api.github.com/repos/halid-app/halid/releases/latest', { headers: { accept: 'application/vnd.github+json', 'user-agent': 'halid-site-build' } });
+  const res = await fetch('https://api.github.com/repos/halid-app/halid/releases/latest', { signal: AbortSignal.timeout(15000), headers: { accept: 'application/vnd.github+json', 'user-agent': 'halid-site-build' } });
   if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
   const r = await res.json();
+  const need = [/\.dmg$/, /x64-setup\.exe$/, /\.AppImage$/, /\.deb$/, /^SHA256SUMS\.txt$/];
+  const missing = need.filter(re => !r.assets.some(a => re.test(a.name)));
+  if (missing.length) throw new Error(`release ${r.tag_name} lacks ${missing.join(', ')}`);
   const release = { tag: r.tag_name, version: r.tag_name.replace(/^v/, ''), assets: r.assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url })) };
   fs.writeFileSync(relFile, JSON.stringify(release, null, 2) + '\n');
   console.log(`sync: ${names.length} guides, release ${release.tag}`);
