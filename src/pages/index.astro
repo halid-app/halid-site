@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/home.css';
 import TabBar from '../components/TabBar.astro';
+import SiteKeys from '../components/SiteKeys.astro';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -79,16 +80,29 @@ import TabBar from '../components/TabBar.astro';
     </div>
   </section>
 
+  <section class="band need" aria-labelledby="h-need" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="h-need">What you need</h2>
+      <ul class="need-list">
+        <li><strong>A camera that shoots RAW, and a macro lens.</strong> Canon, Nikon, Sony, Fujifilm, Olympus, Panasonic, Pentax and DNG cameras. <a href="/guides/cameras/">Is mine supported?</a></li>
+        <li><strong>Colour or black-and-white negatives.</strong> Slide film isn't supported yet. Halid reads RAW files only, not a flatbed scanner's TIFFs or JPEGs.</li>
+        <li><strong>An even light under the film.</strong> One extra shot of the light alone, the flat-field, evens out the corners. <a href="/guides/flat-field/">How to shoot it</a></li>
+        <li><strong>Nothing else.</strong> Halid is its own app, for macOS, Windows and Linux. No Lightroom, no plug-in, no account.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="band" id="lab" aria-labelledby="h-lab" style="padding-top:0">
     <div class="wrap lab">
       <div class="lab-pic">
         <div class="lab-frame"><img id="labimg" loading="lazy" src="/img/p_1123106.jpg" alt="A shop window with a red post box, Alice in Wonderland figures behind the glass."><span class="stamp" id="stamp" aria-hidden="true">OK</span></div>
-        <div class="readout" aria-live="polite"><span class="state" id="labstate">Frame 1 of 5 · Auto</span><span class="steps" id="labsteps">D0</span></div>
+        <div class="readout" aria-live="polite"><span class="state" id="labstate">Frame 1 of 5</span><span class="steps" id="labsteps">D0</span></div>
         <div class="lab-strip" id="labstrip" role="group" aria-label="Frames in this demo"></div>
       </div>
       <div class="lab-text">
         <h2 id="h-lab">Correct it like a lab operator.</h2>
         <p class="lede">Halid opens every frame already corrected. When one is off, a key moves it one fixed step, the way a lab scanner's keyboard does. <strong>Enter</strong> accepts it and takes you to the next.</p>
+        <p class="task" id="labtask">This frame is too magenta. Take magenta out until it matches, then accept it.</p>
         <div class="keys" id="keys">
           <div class="grp"><button class="cap-key" data-k="w" aria-label="Density plus (W)"><b>W</b><span>D+</span></button><button class="cap-key" data-k="s" aria-label="Density minus (S)"><b>S</b><span>D−</span></button><small>Density</small></div>
           <div class="grp"><button class="cap-key" data-k="u" aria-label="Cyan plus (U)"><b>U</b><span>C+</span></button><button class="cap-key" data-k="j" aria-label="Cyan minus (J)"><b>J</b><span>C−</span></button><small>Cyan</small></div>
@@ -96,7 +110,7 @@ import TabBar from '../components/TabBar.astro';
           <div class="grp"><button class="cap-key" data-k="o" aria-label="Yellow plus (O)"><b>O</b><span>Y+</span></button><button class="cap-key" data-k="l" aria-label="Yellow minus (L)"><b>L</b><span>Y−</span></button><small>Yellow</small></div>
           <button class="cap-key enter" data-k="enter" aria-label="Accept and go to the next frame (Enter)"><b>Enter</b><span>accept</span></button>
         </div>
-        <p class="try"><span class="t-key">Try it: press the keys or click them.</span><span class="t-touch">Try it: tap the keys. On a computer each one is a single key, W, S, U, J and so on, so your hands never leave the keyboard.</span> This demo runs in your browser on finished photos; in Halid each step works on the negative itself. <kbd>+D</kbd> makes a frame darker, <kbd>+C</kbd> more cyan, like a lab printer.</p>
+        <p class="try"><span class="t-key">Press the keys, or click them.</span><span class="t-touch">Tap the keys. On a computer each is one key press.</span> Here each frame starts a few steps off on purpose, and the steps run on finished photos in your browser; in Halid they work on the negative. D+ makes a frame darker, C+ more cyan, as on a lab printer.</p>
       </div>
     </div>
   </section>
@@ -144,7 +158,7 @@ import TabBar from '../components/TabBar.astro';
   <section class="band" aria-labelledby="h-picks" style="padding-top:0">
     <div class="wrap">
       <div class="compare-head" style="margin-bottom:0">
-        <h2 id="h-picks">Shot on film. Finished in Halid.</h2>
+        <h2 id="h-picks">Picks from two rolls, finished in Halid.</h2>
         <p class="lede">Frames from rolls shot in Denmark, Japan and the Netherlands. <strong>Hover or tap one</strong> to see the negative it came from.</p>
       </div>
       <div class="picks" id="picks"></div>
@@ -155,20 +169,17 @@ import TabBar from '../components/TabBar.astro';
     <div class="wrap">
       <div class="close-grid">
         <div>
-          <h2 id="h-close">Free. Open source. Yours.</h2>
-          <p class="lede">No subscription, no account, no catalogue to be locked into. Halid sends nothing home unless you say yes to update checks.</p>
+          <h2 id="h-close">Free and open source, with no account.</h2>
+          <p class="lede">No subscription, no catalogue to be locked into. Halid sends nothing home unless you say yes to update checks.</p>
           <div class="acts">
             <a class="btn btn-wax" href="/download/" data-dl data-get><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
-            <a class="link-quiet" href="/download/">How to install</a>
           </div>
-          <p class="others">All systems: <a href="/download/#macos">macOS 13+</a> · <a href="/download/#windows">Windows 10/11</a> · <a href="/download/#linux">Linux x86-64</a></p>
+          <p class="beta-note"><strong>A public beta, not signed yet.</strong> Your computer asks once before opening it; <a href="/download/">the download page</a> shows what to click. Then <a href="/guides/first-roll/">Your first roll</a> takes you from import to export.</p>
         </div>
-        <div class="beta"><strong>A public beta, not signed yet.</strong>Apple and Microsoft haven't signed Halid yet, so your computer asks once before opening it. The install guide shows exactly what to click, and why it's safe.</div>
-      </div>
-      <div class="guides" id="guides">
-        <div class="guide"><h3>Get started</h3><ul><li><a href="/download/">Install</a></li><li><a href="/guides/first-roll/">Your first roll</a></li><li><a href="/guides/flat-field/">How to shoot a flat-field</a></li><li><a href="/guides/cameras/">Supported cameras</a></li></ul></div>
-        <div class="guide"><h3>Correct a roll</h3><ul><li><a href="/guides/lab-mode/">Lab mode</a></li><li><a href="/guides/edit/">Edit's sidebar</a></li><li><a href="/guides/several-frames/">Several frames at once</a></li><li><a href="/guides/keys/">Keys</a></li></ul></div>
-        <div class="guide"><h3>Finish and keep</h3><ul><li><a href="/guides/export/">Export</a></li><li><a href="/guides/library/">The library</a></li><li><a href="/guides/files/">Where your files are</a></li></ul></div>
+        <figure class="close-photo">
+          <img loading="lazy" src="/img/p_1122888.jpg" alt="A bay at dusk seen from a hill." width="900" height="600">
+          <figcaption><span>_1122888-positive.tif</span> exported by Halid</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -177,24 +188,13 @@ import TabBar from '../components/TabBar.astro';
 <footer>
   <div class="wrap">
     <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
-    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
     <div class="edgeprint" aria-hidden="true">HALID 400 &nbsp; 1 &nbsp; 1A &nbsp; 2 &nbsp; 2A &nbsp; 3 &nbsp; 3A &nbsp; 4 &nbsp; 4A &nbsp; 5 &nbsp; 5A &nbsp; 6 &nbsp; 6A &nbsp; 7 &nbsp; 7A &nbsp; 8 &nbsp; 8A &nbsp; 9 &nbsp; 9A &nbsp; 10 &nbsp; 10A &nbsp; 11 &nbsp; 11A &nbsp; 12 &nbsp; 12A</div>
   </div>
 </footer>
 
 <TabBar />
-
-<dialog id="keysdlg" aria-labelledby="keys-title">
-  <h2 id="keys-title">Keys</h2>
-  <dl>
-    <dt><kbd>?</kbd></dt><dd>This list</dd>
-    <dt><kbd>D</kbd></dt><dd>Download</dd>
-    <dt><kbd>G</kbd></dt><dd>Guides</dd>
-    <dt><kbd>W</kbd> <kbd>S</kbd> …</dt><dd>The lab demo, when it's on screen</dd>
-  </dl>
-  <div class="row"><span>Single-key shortcuts</span><button class="switch" role="switch" aria-checked="true" id="keysw" aria-label="Single-key shortcuts"></button></div>
-  <form method="dialog" style="margin-top:24px"><button class="btn btn-ghost">Close</button></form>
-</dialog>
+<SiteKeys />
 
 <dialog id="getdlg" aria-labelledby="get-title">
   <h2 id="get-title">Get it on your computer</h2>
@@ -283,6 +283,10 @@ import TabBar from '../components/TabBar.astro';
   const strip = document.getElementById('labstrip');
   const img = document.getElementById('labimg');
   const st = document.getElementById('labstate'), sp = document.getElementById('labsteps'), stamp = document.getElementById('stamp');
+  const offs = [{ m: 3 }, { d: -2 }, { y: 3 }, { c: -3 }, { d: 2 }];
+  const say = { d: ['too dark', 'too light', 'S', 'W', 'D−', 'D+'], c: ['too cyan', 'too red', 'J', 'U', 'C−', 'C+'], m: ['too magenta', 'too green', 'K', 'I', 'M−', 'M+'], y: ['too yellow', 'too blue', 'L', 'O', 'Y−', 'Y+'] };
+  const task = document.getElementById('labtask');
+  const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
   let cur = 0; let steps = { d: 0, c: 0, m: 0, y: 0 };
   const accepted = new Set();
   frames.forEach((f, i) => {
@@ -296,14 +300,19 @@ import TabBar from '../components/TabBar.astro';
     const parts = [['D', steps.d], ['C', steps.c], ['M', steps.m], ['Y', steps.y]].filter(p => p[1]).map(([k, v]) => k + (v > 0 ? '+' : '−') + Math.abs(v));
     return parts.length ? parts.join(' ') : 'D0';
   };
+  const off = ch => (offs[cur][ch] || 0) + steps[ch];
+  const matched = () => ['d', 'c', 'm', 'y'].every(ch => off(ch) === 0);
   const grade = () => {
-    const d = Math.pow(1.13, steps.d);
-    document.getElementById('fr').setAttribute('exponent', (d * Math.pow(1.09, steps.c)).toFixed(3));
-    document.getElementById('fg').setAttribute('exponent', (d * Math.pow(1.09, steps.m)).toFixed(3));
-    document.getElementById('fb').setAttribute('exponent', (d * Math.pow(1.09, steps.y)).toFixed(3));
-    const any = steps.d || steps.c || steps.m || steps.y;
-    st.textContent = `Frame ${cur + 1} of ${frames.length} · ` + (accepted.has(cur) ? 'Accepted' : any ? 'Corrected' : 'Auto');
+    const d = Math.pow(1.13, off('d'));
+    document.getElementById('fr').setAttribute('exponent', (d * Math.pow(1.12, off('c'))).toFixed(3));
+    document.getElementById('fg').setAttribute('exponent', (d * Math.pow(1.12, off('m'))).toFixed(3));
+    document.getElementById('fb').setAttribute('exponent', (d * Math.pow(1.12, off('y'))).toFixed(3));
+    const worst = ['d', 'c', 'm', 'y'].filter(ch => off(ch)).sort((a, b) => Math.abs(off(b)) - Math.abs(off(a)))[0];
+    st.textContent = `Frame ${cur + 1} of ${frames.length} · ` + (accepted.has(cur) ? 'Accepted' : worst ? say[worst][off(worst) > 0 ? 0 : 1] : 'Matches the roll');
     sp.textContent = fmt();
+    if (worst) { const [w, , kMinus, kPlus, lMinus, lPlus] = say[worst], up = off(worst) > 0; task.textContent = `This frame is ${up ? w : say[worst][1]}. Press ${touch ? (up ? lMinus : lPlus) : (up ? kMinus : kPlus)} until it matches the roll.`; }
+    else task.textContent = `It matches. Press ${touch ? 'Accept' : 'Enter'} to accept it and go to the next frame.`;
+    task.classList.toggle('done', !worst);
   };
   function go(i) {
     cur = (i + frames.length) % frames.length;
@@ -318,6 +327,7 @@ import TabBar from '../components/TabBar.astro';
     const cap = document.querySelector(`.cap-key[data-k="${k}"]`);
     if (cap) { cap.classList.add('down'); setTimeout(() => cap.classList.remove('down'), 140); }
     if (k === 'enter') {
+      if (!matched()) { task.classList.remove('nudge'); void task.offsetWidth; task.classList.add('nudge'); return; }
       accepted.add(cur);
       stamp.classList.add('on');
       [...strip.children][cur].classList.add('accepted');
@@ -361,26 +371,17 @@ import TabBar from '../components/TabBar.astro';
   watchMarks(pk);
   
 
-  // site keys
-  const dlg = document.getElementById('keysdlg'), sw = document.getElementById('keysw');
-  let keysOn = localStorage.getItem('halid-keys') !== 'off';
-  sw.setAttribute('aria-checked', keysOn);
-  sw.addEventListener('click', () => { keysOn = !keysOn; sw.setAttribute('aria-checked', keysOn); localStorage.setItem('halid-keys', keysOn ? 'on' : 'off'); });
-  document.querySelectorAll('[data-keys]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  // lab keys, ahead of the site's keys
   const labSec = document.getElementById('lab');
   let labVisible = false;
   new IntersectionObserver(([e]) => labVisible = e.isIntersecting, { threshold: .35 }).observe(labSec);
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!labVisible || e.ctrlKey || e.metaKey || e.altKey || !(window.halidKeysOn?.() ?? true)) return;
     if (e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
-    if (!keysOn) return;
     const k = e.key.toLowerCase();
-    if (labVisible && /^[a-z]$/.test(k) && !(k in map)) return;
-    if (labVisible && (k in map || k === 'enter') && !(k === 'enter' && e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); return; }
-    if (e.key === '?') { e.preventDefault(); dlg.showModal(); }
-    else if (k === 'd') { location.href = '/download/'; }
-    else if (k === 'g') { location.href = '/guides/'; }
-  });
+    if (k in map || (k === 'enter' && !e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); }
+    else if (/^[a-z]$/.test(k)) e.preventDefault();
+  }, true);
 })();
 </script>
 </body>

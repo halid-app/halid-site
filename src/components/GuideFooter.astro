@@ -1,9 +1,11 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
 import TabBar from './TabBar.astro';
+import SiteKeys from './SiteKeys.astro';
 ---
 <Default />
 <TabBar guides />
+<SiteKeys />
 <script>
   document.querySelector('[data-tab-menu]')?.addEventListener('click', () => (document.querySelector('.sl-menu-button') as HTMLElement | null)?.click());
   const openSearch = () => (document.querySelector('site-search button[data-open-modal]') as HTMLElement | null)?.click();

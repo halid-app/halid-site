@@ -1,0 +1,55 @@
+---
+---
+<dialog id="keysdlg" class="sk-dlg" aria-labelledby="keys-title">
+  <h2 id="keys-title">Keys</h2>
+  <dl>
+    <dt><kbd>?</kbd></dt><dd>This list</dd>
+    <dt><kbd>/</kbd></dt><dd>Search the guides</dd>
+    <dt><kbd>D</kbd></dt><dd>Download</dd>
+    <dt><kbd>G</kbd></dt><dd>Guides</dd>
+    <dt><kbd>W</kbd> <kbd>S</kbd> …</dt><dd>The demo on the home page, when it's on screen</dd>
+  </dl>
+  <div class="sk-row"><span>Single-key shortcuts</span><button class="sk-switch" role="switch" aria-checked="true" id="keysw" aria-label="Single-key shortcuts"></button></div>
+  <form method="dialog"><button class="sk-close">Close</button></form>
+</dialog>
+<script is:inline>
+(() => {
+  const dlg = document.getElementById('keysdlg'), sw = document.getElementById('keysw');
+  let on = localStorage.getItem('halid-keys') !== 'off';
+  sw.setAttribute('aria-checked', on);
+  sw.addEventListener('click', () => { on = !on; sw.setAttribute('aria-checked', on); localStorage.setItem('halid-keys', on ? 'on' : 'off'); });
+  document.querySelectorAll('[data-keys]').forEach(b => b.addEventListener('click', () => dlg.showModal()));
+  window.halidKeysOn = () => on;
+  const search = () => {
+    const b = document.querySelector('site-search button[data-open-modal]');
+    if (b) b.click(); else location.href = '/guides/?search';
+  };
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || !on) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    const k = e.key.toLowerCase();
+    if (e.key === '?') { e.preventDefault(); dlg.showModal(); }
+    else if (e.key === '/') { e.preventDefault(); search(); }
+    else if (k === 'd' && location.pathname !== '/download/') location.href = '/download/';
+    else if (k === 'g' && location.pathname !== '/guides/') location.href = '/guides/';
+  });
+})();
+</script>
+<style is:global>
+.sk-dlg { background: var(--rebate-2); color: var(--paper); border: 1px solid #3a3530; border-radius: 10px; padding: 28px 30px; width: min(440px, calc(100vw - 32px)); font-family: var(--sans); }
+.sk-dlg::backdrop { background: rgba(0,0,0,.6); }
+.sk-dlg h2 { margin: 0 0 18px; font-size: 26px; font-weight: 800; }
+.sk-dlg dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 20px; margin: 0 0 24px; align-items: center; }
+.sk-dlg dt { white-space: nowrap; }
+.sk-dlg dd { margin: 0; color: var(--paper-2); }
+.sk-dlg kbd { font: 600 14px/1 var(--mono); background: var(--rebate); border: 1px solid #4a443d; border-bottom-width: 3px; border-radius: 6px; padding: 4px 8px; }
+.sk-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sk-switch { width: 52px; height: 30px; border-radius: 999px; border: 0; background: #4a443d; position: relative; cursor: pointer; flex: none; }
+.sk-switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); transition: transform .2s var(--ease); }
+.sk-switch[aria-checked="true"] { background: var(--wax); }
+.sk-switch[aria-checked="true"]::after { transform: translateX(22px); background: var(--wax-ink); }
+.sk-close { margin-top: 22px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #4a443d; background: none; color: var(--paper); font: 600 15px/1 var(--sans); cursor: pointer; }
+.keyhint { font: 500 12px/1 var(--mono); color: var(--paper-2); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; cursor: pointer; }
+.keyhint:hover { color: var(--paper); border-color: #4a443d; }
+@media (hover: none) { .keyhint { display: none; } }
+</style>

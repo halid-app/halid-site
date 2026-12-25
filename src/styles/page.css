@@ -70,3 +70,23 @@ footer nav { display: flex; gap: 24px; margin-left: auto; }
 
 .next { margin: 32px 0 0; font-size: 18px; color: var(--paper); }
 .next a, .started a { color: inherit; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose-page { max-width: 760px; }
+.prose-page h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 48px 0 12px; }
+.prose-page ul { padding-left: 1.2em; }
+.prose-page li { margin: 10px 0; color: #d9d5cc; line-height: 1.65; font-size: 18px; }
+.prose-page li::marker { color: var(--wax); }
+.prose-page p { font-size: 18px; color: #d9d5cc; }
+.prose-page a { color: var(--paper); text-decoration-color: var(--wax); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose-page code { font: 600 .9em var(--mono); }
+.os .help { margin-top: 18px; }
+.os .help summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.os .help ul { margin: 6px 0 0; padding-left: 1.1em; color: var(--paper-2); }
+.os .help li { margin: 10px 0; line-height: 1.55; }
+.os .help li::marker { color: var(--wax); }
+.os .help strong { color: var(--paper); }
+.os .help a, .os .help code { color: var(--paper); }
+.os .help code { font: 600 .88em var(--mono); word-break: break-word; }
+.os .shot { margin: 16px 0 0; }
+.os .shot img { width: 100%; height: auto; border-radius: 6px; display: block; }
+.os .shot figcaption { font-size: 14px; color: var(--paper-2); margin-top: 8px; }
+.alt summary { min-height: 44px; display: flex; align-items: center; }

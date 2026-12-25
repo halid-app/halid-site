@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/page.css';
 import Logo from '../components/Logo.astro';
 import TabBar from '../components/TabBar.astro';
+import SiteKeys from '../components/SiteKeys.astro';
 interface Props { title: string; description: string; current?: 'download' }
 const { title, description, current } = Astro.props;
 ---
@@ -26,6 +27,7 @@ const { title, description, current } = Astro.props;
   <nav aria-label="Site">
     <a href="/guides/">Guides</a>
     <a href="https://github.com/halid-app/halid">GitHub</a>
+    <button class="keyhint" type="button" data-keys aria-label="? for keys: keyboard shortcuts">? for keys</button>
     <a class="btn btn-wax" href="/download/" aria-current={current === 'download' ? 'page' : undefined}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
   </nav>
 </header>
@@ -33,9 +35,10 @@ const { title, description, current } = Astro.props;
 <footer>
   <div class="wrap">
     <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
-    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
   </div>
 </footer>
 <TabBar />
+<SiteKeys />
 </body>
 </html>

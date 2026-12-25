@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import fs from 'node:fs';
 import release from '../data/release.json';
 
 const MB = (b: number) => `${Math.round(b / 1e6)} MB`;
@@ -9,6 +10,10 @@ const find = (re: RegExp) => {
   return a;
 };
 const sums = find(/^SHA256SUMS\.txt$/);
+// Screenshots of the first-launch dialogs appear once these files exist in public/img/install/.
+const shot = (name: string) => fs.existsSync(`public/img/install/${name}.png`) ? `/img/install/${name}.png` : null;
+const shots = { macos: shot('macos-open-anyway'), windows: shot('windows-run-anyway') };
+const ask = 'https://github.com/halid-app/halid/issues/new?template=bug_report.yml';
 const systems = [
   { key: 'macos', label: 'macOS', need: 'macOS 13 or later, Apple silicon and Intel', file: find(/\.dmg$/) },
   { key: 'windows', label: 'Windows', need: 'Windows 10 and 11, 64-bit', file: find(/x64-setup\.exe$/) },
@@ -35,6 +40,13 @@ const systems = [
             <li>Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>, scroll down and choose <b>Open Anyway</b>.</li>
             <li>From then on, Halid opens like any other app.</li>
           </ol>
+          {shots.macos && <figure class="shot"><img src={shots.macos} alt="Privacy & Security in System Settings, with Open Anyway circled." loading="lazy" /><figcaption>Open Anyway, in Privacy &amp; Security.</figcaption></figure>}
+          <details class="help"><summary>Still won't open?</summary><ul>
+            <li>If macOS only offers <strong>Done</strong> or <strong>Move to Trash</strong>, choose <strong>Done</strong>, then do step 3.</li>
+            <li>No <strong>Open Anyway</strong> button? It shows for about an hour after you last tried to open Halid. Open it again, then look in Privacy &amp; Security.</li>
+            <li>Or use the Terminal line below, which avoids the warning.</li>
+            <li>Still stuck? <a href={ask}>Ask on GitHub</a>, with your macOS version.</li>
+          </ul></details>
           <details class="alt"><summary>Prefer Terminal? One line, no warning</summary><p>This downloads Halid, checks it's the real thing, and puts it in Applications.</p><pre><code>curl -fsSL https://raw.githubusercontent.com/halid-app/halid/main/install.sh | bash</code></pre></details>
         </>}
         {s.key === 'windows' && <ol class="steps">
@@ -43,11 +55,22 @@ const systems = [
           <li>Choose <b>Run anyway</b> and follow the installer.</li>
           <li>From then on, Halid opens like any other app.</li>
         </ol>}
+        {s.key === 'windows' && shots.windows && <figure class="shot"><img src={shots.windows} alt="The SmartScreen warning, with More info and Run anyway circled." loading="lazy" /><figcaption>More info, then Run anyway.</figcaption></figure>}
+        {s.key === 'windows' && <details class="help"><summary>Still won't open?</summary><ul>
+          <li>If your browser says the file isn't commonly downloaded, choose <strong>Keep</strong> (in Edge, under the <strong>…</strong> menu).</li>
+          <li>If <strong>Smart App Control</strong> blocks it with no <strong>Run anyway</strong>: it doesn't allow apps that aren't signed. You can turn it off in Windows Security, but Windows can't turn it back on without a reset, so think before you do.</li>
+          <li>Still stuck? <a href={ask}>Ask on GitHub</a>, with your Windows version.</li>
+        </ul></details>}
         {s.key === 'linux' && <ol class="steps">
           <li>Make the AppImage executable: right-click it, <b>Properties</b>, <b>Allow executing as a program</b>.</li>
           <li>Open it. Or install the .deb with your package manager instead.</li>
           <li>Either needs <b>WebKitGTK 4.1</b>, which most current distributions have.</li>
         </ol>}
+        {s.key === 'linux' && <details class="help"><summary>Still won't open?</summary><ul>
+          <li>Run the AppImage from a terminal to see why. A message about <code>libwebkit2gtk-4.1</code> means WebKitGTK 4.1 is missing: on Debian and Ubuntu, <code>sudo apt install libwebkit2gtk-4.1-0</code>.</li>
+          <li>A message about FUSE means the AppImage can't mount itself: install <code>libfuse2</code> (<code>libfuse2t64</code> on Ubuntu 24.04), or use the .deb.</li>
+          <li>Still stuck? <a href={ask}>Ask on GitHub</a>, with your distribution.</li>
+        </ul></details>}
       </section>
     ))}
   </div>
