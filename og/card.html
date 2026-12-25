@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- The link-preview card (public/og.png). Rebuild it with scripts/og-card.sh after a change. -->
+<html lang="en"><head><meta charset="utf-8"><title>Halid card</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(../public/fonts/schibsted.woff2) format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "JetBrains Mono"; src: url(../public/fonts/jbmono.woff2) format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Permanent Marker"; src: url(../public/fonts/marker.woff2) format("woff2"); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: #0b0a09; color: #f2efe8; }
+.strip { position: absolute; top: -80px; right: -150px; width: 640px; height: 820px; transform: rotate(-8deg); display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 26px; }
+.col { background: #151311; padding: 0 30px; display: flex; flex-direction: column; gap: 26px; position: relative; }
+.col::before, .col::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: radial-gradient(circle, #0b0a09 4.5px, transparent 5px) 0 0 / 14px 22px repeat-y; }
+.col::before { left: 8px; } .col::after { right: 8px; }
+.fr { height: 176px; border-radius: 3px; position: relative; }
+.fr span { position: absolute; left: 0; bottom: -20px; font: 600 12px/1 "JetBrains Mono"; color: #c29b62; letter-spacing: .08em; }
+.n1 { background: linear-gradient(160deg, #c98a5c, #9d5f3e 55%, #6d4a6e); }
+.n2 { background: linear-gradient(200deg, #b77a57, #c99a74 40%, #7a5578); }
+.n3 { background: linear-gradient(170deg, #d0a07a, #a7674a 60%, #5f4566); }
+.n4 { background: linear-gradient(190deg, #aa7052, #cf9e78 50%, #84607f); }
+.n5 { background: linear-gradient(150deg, #c08463, #8f5a43 50%, #6a4f72); }
+.n6 { background: linear-gradient(210deg, #d3a982, #a76f50 55%, #735479); }
+.p { background: linear-gradient(180deg, #8fb3cc 0, #c9d6d8 42%, #8b7a4c 43%, #c7a15a 100%); }
+.loop { position: absolute; inset: -16px -18px; border: 5px solid #f2a23a; border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%; transform: rotate(-3deg); }
+.note { position: absolute; right: -6px; top: -54px; font: 40px/1 "Permanent Marker"; color: #f2a23a; transform: rotate(-6deg); }
+.panel { position: absolute; left: 0; top: 0; bottom: 0; width: 700px; background: linear-gradient(90deg, #0b0a09 82%, rgba(11,10,9,0)); padding: 64px 0 0 72px; }
+.brand { display: flex; align-items: center; gap: 16px; font: 800 34px/1 "Schibsted Grotesk"; letter-spacing: -.02em; }
+.brand img { width: 56px; height: 56px; }
+h1 { margin-top: 56px; font: 800 82px/0.98 "Schibsted Grotesk"; letter-spacing: -.035em; max-width: 600px; }
+.meta { position: absolute; left: 72px; bottom: 58px; font: 500 19px/1.4 "JetBrains Mono"; color: #b4afa5; }
+.meta b { color: #f2a23a; font-weight: 600; }
+.corner { position: absolute; width: 34px; height: 34px; border: 5px solid #f2a23a; }
+.c1 { left: 40px; top: 36px; border-right: 0; border-bottom: 0; } .c2 { right: 40px; bottom: 36px; border-left: 0; border-top: 0; }
+</style></head>
+<body>
+<div class="strip" aria-hidden="true">
+  <div class="col"><div class="fr n1"><span>12</span></div><div class="fr n2"><span>13</span></div><div class="fr p"><span>14</span><i class="loop"></i><b class="note">D+1</b></div><div class="fr n3"><span>15</span></div></div>
+  <div class="col"><div class="fr n4"><span>20</span></div><div class="fr n5"><span>21</span></div><div class="fr n6"><span>22</span></div><div class="fr n1"><span>23</span></div></div>
+</div>
+<div class="panel">
+  <div class="brand"><img src="../src/assets/logo.svg" alt="">Halid</div>
+  <h1>Your whole roll, converted the lab way.</h1>
+</div>
+<p class="meta">Free and open source · macOS, Windows, Linux<br><b>gethalid.com</b></p>
+<i class="corner c1"></i><i class="corner c2"></i>
+</body></html>

@@ -18,7 +18,7 @@ const { title, description, current } = Astro.props;
 <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}>
 <meta property="og:title" content={`${title} · Halid`}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content={new URL('/img/p_1123122.jpg', Astro.site).href}>
+<meta property="og:image" content={new URL('/og.png', Astro.site).href}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Halid: your whole roll, converted the lab way. Free and open source for macOS, Windows and Linux."><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@ const { title, description, current } = Astro.props;
   <a class="brand" href="/"><Logo />Halid</a>
   <nav aria-label="Site">
     <a href="/guides/">Guides</a>
-    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="out" href="https://github.com/halid-app/halid">GitHub<span class="vh"> (opens GitHub)</span></a>
     <button class="keyhint" type="button" data-keys aria-label="? for keys: keyboard shortcuts">? for keys</button>
     <a class="btn btn-wax" href="/download/" aria-current={current === 'download' ? 'page' : undefined}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
   </nav>
@@ -35,7 +35,7 @@ const { title, description, current } = Astro.props;
 <footer>
   <div class="wrap">
     <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
-    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a class="out" href="https://github.com/halid-app/halid">GitHub<span class="vh"> (opens GitHub)</span></a></nav>
   </div>
 </footer>
 <TabBar />

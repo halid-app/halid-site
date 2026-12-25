@@ -45,7 +45,7 @@ const systems = [
             <li>If macOS only offers <strong>Done</strong> or <strong>Move to Trash</strong>, choose <strong>Done</strong>, then do step 3.</li>
             <li>No <strong>Open Anyway</strong> button? It shows for about an hour after you last tried to open Halid. Open it again, then look in Privacy &amp; Security.</li>
             <li>Or use the Terminal line below, which avoids the warning.</li>
-            <li>Still stuck? <a href={ask}>Ask on GitHub</a>, with your macOS version.</li>
+            <li>Still stuck? <a class="out" href={ask}>Ask on GitHub<span class="vh"> (opens GitHub)</span></a>, with your macOS version.</li>
           </ul></details>
           <details class="alt"><summary>Prefer Terminal? One line, no warning</summary><p>This downloads Halid, checks it's the real thing, and puts it in Applications.</p><pre><code>curl -fsSL https://raw.githubusercontent.com/halid-app/halid/main/install.sh | bash</code></pre></details>
         </>}
@@ -59,7 +59,7 @@ const systems = [
         {s.key === 'windows' && <details class="help"><summary>Still won't open?</summary><ul>
           <li>If your browser says the file isn't commonly downloaded, choose <strong>Keep</strong> (in Edge, under the <strong>…</strong> menu).</li>
           <li>If <strong>Smart App Control</strong> blocks it with no <strong>Run anyway</strong>: it doesn't allow apps that aren't signed. You can turn it off in Windows Security, but Windows can't turn it back on without a reset, so think before you do.</li>
-          <li>Still stuck? <a href={ask}>Ask on GitHub</a>, with your Windows version.</li>
+          <li>Still stuck? <a class="out" href={ask}>Ask on GitHub<span class="vh"> (opens GitHub)</span></a>, with your Windows version.</li>
         </ul></details>}
         {s.key === 'linux' && <ol class="steps">
           <li>Make the AppImage executable: right-click it, <b>Properties</b>, <b>Allow executing as a program</b>.</li>
@@ -69,7 +69,7 @@ const systems = [
         {s.key === 'linux' && <details class="help"><summary>Still won't open?</summary><ul>
           <li>Run the AppImage from a terminal to see why. A message about <code>libwebkit2gtk-4.1</code> means WebKitGTK 4.1 is missing: on Debian and Ubuntu, <code>sudo apt install libwebkit2gtk-4.1-0</code>.</li>
           <li>A message about FUSE means the AppImage can't mount itself: install <code>libfuse2</code> (<code>libfuse2t64</code> on Ubuntu 24.04), or use the .deb.</li>
-          <li>Still stuck? <a href={ask}>Ask on GitHub</a>, with your distribution.</li>
+          <li>Still stuck? <a class="out" href={ask}>Ask on GitHub<span class="vh"> (opens GitHub)</span></a>, with your distribution.</li>
         </ul></details>}
       </section>
     ))}

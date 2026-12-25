@@ -12,7 +12,7 @@ import SiteKeys from '../components/SiteKeys.astro';
 <title>Halid: your whole roll, converted the lab way</title>
 <meta name="description" content="Halid turns camera scans of colour and black-and-white negatives into photos, a whole roll at a time, with a lab scanner's keyboard workflow. Free and open source for macOS, Windows and Linux.">
 <link rel="icon" href="/favicon.svg">
-<meta property="og:image" content={new URL('/img/p_1123122.jpg', Astro.site).href}><link rel="canonical" href={new URL('/', Astro.site).href}>
+<meta property="og:image" content={new URL('/og.png', Astro.site).href}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Halid: your whole roll, converted the lab way. Free and open source for macOS, Windows and Linux."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href={new URL('/', Astro.site).href}>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@ import SiteKeys from '../components/SiteKeys.astro';
   <a class="brand" href="#top"><svg width="34" height="34" viewBox="100 100 824 824" aria-hidden="true"><defs><clipPath id="lt"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b9b5"/><stop offset=".55" stop-color="#8f8f8c"/><stop offset=".56" stop-color="#5a5a58"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="185" fill="#1d1b19"/><g clip-path="url(#lt)"><rect x="100" y="236" width="824" height="552" fill="#050505"/><g fill="#2b2b2b"><rect x="160" y="268" width="56" height="44" rx="9"/><rect x="160" y="712" width="56" height="44" rx="9"/><rect x="284" y="268" width="56" height="44" rx="9"/><rect x="284" y="712" width="56" height="44" rx="9"/><rect x="408" y="268" width="56" height="44" rx="9"/><rect x="408" y="712" width="56" height="44" rx="9"/><rect x="532" y="268" width="56" height="44" rx="9"/><rect x="532" y="712" width="56" height="44" rx="9"/><rect x="656" y="268" width="56" height="44" rx="9"/><rect x="656" y="712" width="56" height="44" rx="9"/><rect x="780" y="268" width="56" height="44" rx="9"/><rect x="780" y="712" width="56" height="44" rx="9"/></g><rect x="212" y="336" width="600" height="312" fill="url(#lp)"/><path d="M512 664 L530 694 L494 694 Z" fill="#f48d2f"/></g></svg>Halid</a>
   <nav aria-label="Site">
     <a href="/guides/">Guides</a>
-    <a href="https://github.com/halid-app/halid">GitHub</a>
+    <a class="out" href="https://github.com/halid-app/halid">GitHub<span class="vh"> (opens GitHub)</span></a>
     <button class="keyhint" type="button" data-keys aria-label="? for keys: keyboard shortcuts">? for keys</button>
     <a class="btn btn-wax" href="/download/" data-dl><svg aria-hidden="true"><use href="#i-down"/></svg><span data-dl-label>Download</span></a>
   </nav>
@@ -188,7 +188,7 @@ import SiteKeys from '../components/SiteKeys.astro';
 <footer>
   <div class="wrap">
     <span>Halid is free software, MIT or Apache-2.0. This site sets no cookies.</span>
-    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a href="https://github.com/halid-app/halid">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/guides/">Guides</a><a href="/download/">Download</a><a href="/privacy/">Privacy</a><a class="out" href="https://github.com/halid-app/halid">GitHub<span class="vh"> (opens GitHub)</span></a></nav>
     <div class="edgeprint" aria-hidden="true">HALID 400 &nbsp; 1 &nbsp; 1A &nbsp; 2 &nbsp; 2A &nbsp; 3 &nbsp; 3A &nbsp; 4 &nbsp; 4A &nbsp; 5 &nbsp; 5A &nbsp; 6 &nbsp; 6A &nbsp; 7 &nbsp; 7A &nbsp; 8 &nbsp; 8A &nbsp; 9 &nbsp; 9A &nbsp; 10 &nbsp; 10A &nbsp; 11 &nbsp; 11A &nbsp; 12 &nbsp; 12A</div>
   </div>
 </footer>
