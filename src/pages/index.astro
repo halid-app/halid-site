@@ -77,7 +77,7 @@ import release from '../data/release.json';
         <div class="handle" aria-hidden="true"><span><svg><use href="#i-lr"/></svg></span></div>
         <input type="range" min="0" max="100" value="50" aria-label="Show more of the negative or the photo">
       </div>
-      <p class="cap"><b>_1123122.RW2</b> camera scan (its preview) &nbsp;becomes&nbsp; <b>_1123122-positive.tif</b> exported by Halid</p>
+      <p class="cap">The camera scan on the left, and what Halid made of it on the right. No other editing.</p>
     </div>
   </section>
 
@@ -180,7 +180,7 @@ import release from '../data/release.json';
       </div>
       <figure class="why-photo">
         <img loading="lazy" src="/img/p_1123039.jpg" alt="Tokyo Tower lit orange at night, above a street with red tail lights." width="800" height="1200">
-        <figcaption><span>_1123039-positive.tif</span> · a night roll</figcaption>
+        <figcaption>Shot at night, converted in Halid.</figcaption>
       </figure>
     </div>
   </section>
@@ -198,7 +198,7 @@ import release from '../data/release.json';
         </div>
         <figure class="close-photo">
           <img loading="lazy" src="/img/p_1122888.jpg" alt="A bay at dusk seen from a hill." width="900" height="600">
-          <figcaption><span>_1122888-positive.tif</span> exported by Halid</figcaption>
+          <figcaption>Straight out of Halid.</figcaption>
         </figure>
       </div>
     </div>
@@ -240,7 +240,7 @@ import release from '../data/release.json';
     c.style.setProperty('--i', row + col);
     c.innerHTML = `<div class="frame"><img class="neg" src="/img/hn_${id}.jpg" alt="" decoding="async"><img class="pos" src="/img/hp_${id}.jpg" alt="" decoding="async"></div><span class="ed" data-t="${n}   ${n}A" aria-hidden="true"></span>`;
     if (i === 10) {
-      c.innerHTML += `<svg class="mark arrow-in" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path style="--len:520;--d:4.9s" d="M8 150 C 110 156, 230 128, 320 86 S 384 40, 392 34"/><path style="--len:80;--d:5.9s" d="M358 22 L393 33 L374 64"/></svg>`;
+      c.innerHTML += `<svg class="mark arrow-in" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true"><path style="--len:520;--d:4.9s" d="M8 150 C 110 156, 230 128, 320 86 S 384 40, 392 34"/><path style="--len:120;--d:5.9s" d="M346 12 L393 33 L360 74"/></svg>`;
       c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:3.2s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%;--after:4.3s;--write:.6s" data-t="D+1" aria-hidden="true"></span>`;
     }
     sheet.appendChild(c);
