@@ -22,7 +22,7 @@ In a container, next to a checkout of the app repo at `../halid`:
 ```sh
 docker compose up -d --build          # http://127.0.0.1:8080
 HALID_SITE_PORT=18080 docker compose up -d --build
-SITE_URL=https://example.org docker compose up -d --build
+SITE_URL=http://localhost:8080 docker compose up -d --build   # canonical links default to https://gethalid.com
 ```
 
 Without a container: `npm ci`, then `npm run dev` (set `HALID_REPO` if the app
