@@ -33,3 +33,10 @@ only. Point a reverse proxy or a Cloudflare Tunnel at it.
 
 `prototype/` is the design prototype the pages were built from, and `docs/` the
 project's brief, strategy, journey and wireframes.
+
+## On the NAS
+
+`deploy/nas/compose.yaml` builds the site straight from GitHub and serves it
+through a Cloudflare Tunnel, with no ports open. Copy it to the NAS, put the
+tunnel's token in a `.env` beside it (`TUNNEL_TOKEN=...`), then run
+`docker compose up -d --build`. Run that again after a push or a Halid release.

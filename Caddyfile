@@ -4,6 +4,9 @@
 }
 
 :8080 {
+	@www host www.gethalid.com
+	redir @www https://gethalid.com{uri} permanent
+
 	root * /srv
 	encode zstd gzip
 	file_server

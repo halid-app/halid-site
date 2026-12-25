@@ -1,0 +1,34 @@
+# The site on the NAS, reached only through the Cloudflare Tunnel: no ports are
+# published, so nothing on the network can reach it directly.
+# Put TUNNEL_TOKEN=... in a .env file next to this one; never commit it.
+# Rebuild after a push or a Halid release: docker compose up -d --build
+services:
+  site:
+    build:
+      context: https://github.com/halid-app/halid-site.git#main
+      additional_contexts:
+        halid: https://github.com/halid-app/halid.git#main
+      args:
+        SITE_URL: https://gethalid.com
+    image: halid-site
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/config, /data]
+    networks: [halid-site]
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?put TUNNEL_TOKEN in .env}
+    depends_on: [site]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [halid-site]
+    restart: unless-stopped
+
+networks:
+  halid-site: {}
