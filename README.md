@@ -36,7 +36,7 @@ project's brief, strategy, journey and wireframes.
 
 ## On the NAS
 
-`deploy/nas/compose.yaml` builds the site straight from GitHub and serves it
-through a Cloudflare Tunnel, with no ports open. Copy it to the NAS, put the
-tunnel's token in a `.env` beside it (`TUNNEL_TOKEN=...`), then run
-`docker compose up -d --build`. Run that again after a push or a Halid release.
+`deploy/nas/compose.yaml` runs the site behind a Cloudflare Tunnel, with no
+ports open. It's a Portainer stack built from this repository: Portainer clones
+it, and the build downloads the app's guides as a tarball, since the NAS has no
+git. The tunnel's token is the stack's `TUNNEL_TOKEN` environment variable.

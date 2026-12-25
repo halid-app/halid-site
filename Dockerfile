@@ -1,4 +1,15 @@
 # Builds the site, then serves the static files with Caddy.
+
+# The app repo's guides. Compose's additional context named "halid" replaces this
+# stage with a local checkout; without one (the NAS has no git) it downloads a tarball.
+FROM alpine:3 AS halid-fetch
+ARG HALID_REF=main
+ADD https://codeload.github.com/halid-app/halid/tar.gz/${HALID_REF} /tmp/halid.tar.gz
+RUN mkdir /halid && tar -xzf /tmp/halid.tar.gz -C /halid --strip-components=1
+
+FROM scratch AS halid
+COPY --from=halid-fetch /halid/docs/ /docs/
+
 FROM node:24-alpine AS build
 WORKDIR /site
 COPY package.json package-lock.json ./
