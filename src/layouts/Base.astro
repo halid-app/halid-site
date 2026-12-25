@@ -40,17 +40,5 @@ const { title, description, current } = Astro.props;
 </footer>
 <TabBar />
 <SiteKeys />
-<script is:inline>
-  {
-    const top = document.querySelector('.top');
-    let lastY = scrollY;
-    addEventListener('scroll', () => {
-      const y = scrollY;
-      if (y < 120 || y < lastY - 4) top.classList.remove('away');
-      else if (y > lastY + 4) top.classList.add('away');
-      if (Math.abs(y - lastY) > 4) lastY = y;
-    }, { passive: true });
-  }
-</script>
 </body>
 </html>

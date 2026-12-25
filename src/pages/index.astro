@@ -243,14 +243,22 @@ import SiteKeys from '../components/SiteKeys.astro';
 
   // header border
   const top = document.getElementById('top');
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    top.classList.toggle('scrolled', y > 8);
-    if (y < 120 || y < lastY - 4) top.classList.remove('away');
-    else if (y > lastY + 4) top.classList.add('away');
-    if (Math.abs(y - lastY) > 4) lastY = y;
-  }, { passive: true });
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  // See how it works: centre the lab in the space between the header and the tab bar.
+  const lab = document.getElementById('lab');
+  document.querySelectorAll('a[href="#lab"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const box = lab.firstElementChild.getBoundingClientRect();
+    const head = top.getBoundingClientRect().height;
+    const bar = document.querySelector('.tabbar');
+    const foot = bar && getComputedStyle(bar).display !== 'none' ? bar.getBoundingClientRect().height : 0;
+    const room = innerHeight - head - foot;
+    const gap = box.height < room ? (room - box.height) / 2 : 24;
+    scrollTo({ top: scrollY + box.top - head - gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#lab');
+    lab.setAttribute('tabindex', '-1');
+    lab.focus({ preventScroll: true });
+  }));
 
   // OS-aware download
   const ua = navigator.userAgent;
