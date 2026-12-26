@@ -241,8 +241,8 @@ import release from '../data/release.json';
     c.style.setProperty('--i', row + col);
     c.innerHTML = `<div class="frame"><img class="neg" src="/img/hn_${id}.jpg" alt="" decoding="async"><img class="pos" src="/img/hp_${id}.jpg" alt="" decoding="async"></div><span class="ed" data-t="${n}   ${n}A" aria-hidden="true"></span>`;
     if (i === 10) {
-      c.innerHTML += `<svg class="mark arrow-in" viewBox="0 0 200 85" aria-hidden="true"><path style="--len:230;--d:2.3s" d="M4 80 C 60 83, 125 70, 165 46 S 190 33, 196 31"/><path style="--len:40;--d:3.1s" d="M180 28.5 L196 31 L185 42.5"/></svg>`;
-      c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:.9s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%;--after:1.9s;--write:.6s" data-t="D+1" aria-hidden="true"></span>`;
+      c.innerHTML += `<svg class="mark arrow-in" viewBox="0 0 200 85" aria-hidden="true"><path style="--len:230;--d:4.4s;--dur:.6s" d="M4 80 C 60 83, 125 70, 165 46 S 190 33, 196 31"/><path style="--len:40;--d:5s;--dur:.3s" d="M180 28.5 L196 31 L185 42.5"/></svg>`;
+      c.innerHTML += `<svg class="mark" style="inset:-2% -6%;width:112%;height:104%" viewBox="0 0 300 200" preserveAspectRatio="none"><path style="--len:900;--d:3.4s;--dur:.8s" d="M40 40 C 90 8, 230 6, 272 34 C 300 60, 296 150, 262 176 C 210 204, 70 200, 30 170 C 4 146, 6 60, 52 30 C 70 20, 96 16, 120 16"/></svg><span class="note" style="right:2%;top:-6%;--after:4.2s;--write:.6s" data-t="D+1" aria-hidden="true"></span>`;
     }
     sheet.appendChild(c);
     n++;
