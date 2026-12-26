@@ -419,7 +419,8 @@ import release from '../data/release.json';
     if (!labVisible || e.ctrlKey || e.metaKey || e.altKey || !(window.halidKeysOn?.() ?? true)) return;
     if (e.target.closest('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
     const k = e.key.toLowerCase();
-    if (k in map || (k === 'enter' && !e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); }
+    if (k === 'arrowleft' || k === 'arrowright') { e.preventDefault(); go(cur + (k === 'arrowright' ? 1 : -1)); }
+    else if (k in map || (k === 'enter' && !e.target.closest('a, button'))) { e.preventDefault(); press(k, e.shiftKey); }
     else if (/^[a-z]$/.test(k)) e.preventDefault();
   }, true);
 })();
