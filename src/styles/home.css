@@ -283,5 +283,5 @@ dialog .row { display: flex; justify-content: space-between; align-items: center
 .why-photo figcaption { margin-top: 12px; font: 500 13px/1.5 var(--mono); color: var(--paper-2); }
 .why-photo figcaption span { color: var(--edge); }
 @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } .why-photo { max-width: 420px; } }
-.cell .arrow-in { left: -126%; top: 34%; width: 134%; height: 56%; }
+.cell .arrow-in { left: -69%; top: 36.5%; width: 65%; height: auto; aspect-ratio: 200 / 85; }
 @media (max-width: 760px) { .cell .arrow-in { display: none; } }
