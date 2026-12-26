@@ -13,6 +13,7 @@
   --wax-ink: #1c1206;
   --line: #2c2824;
   --sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --brand: "Helvetica Neue", Helvetica, "TeX Gyre Heros", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --marker: "Permanent Marker", "Comic Sans MS", cursive;
   --gutter: clamp(20px, 4vw, 64px);

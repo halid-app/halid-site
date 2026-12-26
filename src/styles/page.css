@@ -10,7 +10,7 @@ a { color: inherit; }
 
 
 .top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 32px; padding: 14px var(--gutter); background: var(--rebate); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 800 22px/1 var(--sans); letter-spacing: -0.02em; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 700 22px/1 var(--brand); letter-spacing: -0.01em; }
 .brand svg { width: 34px; height: 34px; flex: none; }
 .top nav a[aria-current="page"].btn { box-shadow: 0 0 0 2px var(--rebate), 0 0 0 4px var(--wax); }
 .top nav { display: flex; gap: 28px; margin-left: auto; align-items: center; }
