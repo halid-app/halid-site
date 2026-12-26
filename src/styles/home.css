@@ -84,7 +84,8 @@ h2 { margin: 0 0 24px; font-weight: 850; font-size: clamp(40px, 5.4vw, 84px); li
 .cap b { color: var(--edge); font-weight: 600; }
 
 /* compare */
-.compare-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+.compare-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; margin-bottom: 28px; }
+.compare, .compare + .cap { width: min(100%, calc((100svh - var(--head) - 250px) * 3 / 2)); margin-inline: auto; }
 .compare { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 4px; background: var(--rebate-2); --x: 50%; touch-action: pan-y; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare .neg { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
