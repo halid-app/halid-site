@@ -328,6 +328,7 @@ import release from '../data/release.json';
   const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
   let cur = 0; let steps = { d: 0, c: 0, m: 0, y: 0 };
   const accepted = new Set();
+  const saved = frames.map(() => ({ d: 0, c: 0, m: 0, y: 0 }));
   frames.forEach((f, i) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -355,7 +356,7 @@ import release from '../data/release.json';
   };
   function go(i) {
     cur = (i + frames.length) % frames.length;
-    steps = { d: 0, c: 0, m: 0, y: 0 };
+    steps = saved[cur];
     img.style.opacity = 0;
     setTimeout(() => { img.src = `/img/p_${frames[cur].id}.jpg`; img.alt = frames[cur].alt; img.style.opacity = 1; }, 180);
     [...strip.children].forEach((b, j) => { b.setAttribute('aria-current', j === cur); b.classList.toggle('accepted', accepted.has(j)); });
