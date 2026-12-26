@@ -78,5 +78,8 @@ h1#_top { font-weight: 850; font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 
 
 .sidebar-content a.btn-wax, .sidebar-content a.btn-wax:hover { color: var(--wax-ink); background: var(--wax); border-radius: 999px; }
 .sidebar-content a.btn-wax:hover { background: #ffb24f; }
-.sl-anchor-link { margin-inline-start: .3em; opacity: .45; }
+.sl-anchor-link { margin-inline-start: .3em; opacity: .7; min-width: 28px; display: inline-grid; place-items: center; }
 .sl-anchor-link:hover, .sl-anchor-link:focus-visible { opacity: 1; }
+
+/* the same clear focus ring as the home page */
+:focus-visible { outline: 3px solid var(--wax); outline-offset: 3px; border-radius: 4px; }

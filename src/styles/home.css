@@ -178,6 +178,7 @@ h2 { margin: 0 0 24px; font-weight: 850; font-size: clamp(40px, 5.4vw, 84px); li
 footer { border-top: 1px solid var(--line); padding: 40px var(--gutter) 48px; font-size: 15px; color: var(--paper-2); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
 footer nav { display: flex; gap: 24px; margin-left: auto; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 footer .edgeprint { width: 100%; font: 600 12px/1 var(--mono); color: var(--edge); letter-spacing: .24em; white-space: nowrap; overflow: hidden; }
 
 /* keys dialog and phone sheet */

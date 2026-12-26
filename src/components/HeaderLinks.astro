@@ -6,3 +6,9 @@
   <button class="keyhint" type="button" data-keys aria-label="? for keys: keyboard shortcuts">? for keys</button>
   <a class="btn btn-wax" href="/download/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
 </nav>
+<script>
+  // Pagefind's search field has only a placeholder; give it a name screen readers announce.
+  const name = () => document.querySelectorAll('.pagefind-ui__search-input:not([aria-label])').forEach(i => i.setAttribute('aria-label', 'Search the guides'));
+  name();
+  new MutationObserver(name).observe(document.body, { childList: true, subtree: true });
+</script>
