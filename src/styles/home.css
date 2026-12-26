@@ -286,3 +286,8 @@ dialog .row { display: flex; justify-content: space-between; align-items: center
 @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } .why-photo { max-width: 420px; } }
 .cell .arrow-in { left: -69%; top: 36.5%; width: 65%; height: auto; aspect-ratio: 200 / 85; }
 @media (max-width: 760px) { .cell .arrow-in { display: none; } }
+
+.scroll-cue { position: absolute; left: 50%; bottom: clamp(20px, 5vh, 56px); width: 40px; height: 72px; translate: -50% 0; border-radius: 8px; }
+.scroll-cue .mark { inset: 0; width: 100%; height: 100%; }
+.scroll-cue:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+@media (max-width: 760px) { .scroll-cue { display: none; } }
