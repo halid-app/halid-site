@@ -31,7 +31,7 @@ for (const n of names) {
   firstLines[n] = lede.split(/(?<=\.)\s/)[0];
   if (!SEO[n]) throw new Error(`guide "${n}" has no search title and description in scripts/guides.mjs`);
   const [seoTitle, description] = SEO[n];
-  fs.writeFileSync(path.join(out, `${n}.md`), `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nhead: [{"tag": "title", "content": ${JSON.stringify(seoTitle)}}]\n---\n\n${body}`);
+  fs.writeFileSync(path.join(out, `${n}.md`), `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\nhead: [{"tag": "title", "content": ${JSON.stringify(seoTitle)}}, {"tag": "meta", "attrs": {"property": "og:title", "content": ${JSON.stringify(seoTitle.replace(/ \| Halid$/, ''))}}}]\n---\n\n${body}`);
 }
 const card = ([group, ns], k) => `<section class="gi-group"><h2><span class="num">${k + 1}</span>${group}</h2><ul>${k === 0 ? '<li><a href="/download/"><strong>Install</strong><span>Download Halid, and open it the first time past the warning.</span></a></li>' : ''}${ns.map(n => `<li><a href="/guides/${n}/"><strong>${fs.readFileSync(source(n), 'utf8').match(/^# (.+)$/m)[1]}</strong><span>${firstLines[n].replace(/</g, '&lt;')}</span></a></li>`).join('')}</ul></section>`;
 fs.writeFileSync(path.join(out, 'index.mdx'), `---\ntitle: Guides\ndescription: How to convert a roll of camera-scanned negatives with Halid, from import to export.\ntemplate: splash\npagefind: false\n---\n\nFrom a folder of camera scans to finished files. The guides follow one roll, in the order you'll meet each step.\n\n<div class="gi-groups">\n${GUIDES.map(card).join('\n')}\n</div>\n`);
